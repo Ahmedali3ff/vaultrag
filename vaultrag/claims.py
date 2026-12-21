@@ -7,6 +7,7 @@ testable rather than a script that prints and exits.
 from __future__ import annotations
 
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -61,6 +62,65 @@ def claimed_numbers(res: Dict[str, dict]) -> Dict[str, float]:
     return claims
 
 
+def f3(value: float) -> str:
+    """Three decimals, rounding half up the way a person reading the table would.
+
+    Binary floats round 0.0885 down to 0.088; the measurement is 0.0885, and a
+    reader would call that 0.089. The gate has to round the way the document does.
+    """
+    return str(Decimal(repr(float(value))).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
+
+
+CROSS_MODEL_ROWS = {"BGE Base": "bge_base", "BGE Small": "bge_small",
+                    "Multilingual MiniLM": "multilingual"}
+
+
+def check_cross_model(root: Path, docs: Tuple[str, ...] = DEFAULT_DOCS) -> List[Tuple[str, str]]:
+    """Check any cross-model table against the raw per-model results files.
+
+    A document that prints the table must print the measured values in it, so a
+    stale table (an earlier run, or a hand-edited number) fails here instead of
+    reaching a judge. Documents without the table are skipped.
+    """
+    rows = {}
+    for model in CROSS_MODEL_ROWS.values():
+        base = root / f"results/baseline_sub_{model}.json"
+        att = root / f"results/attacks_sub_{model}.json"
+        if not (base.exists() and att.exists()):
+            continue
+        m = json.loads(base.read_text())["metrics"]
+        cfg = {c["config"]["name"]: c for c in json.loads(att.read_text())["configs"]}
+        rot = [c for name, c in cfg.items() if name.startswith("rot")]
+        rows[model] = {
+            "r10": m["recall@10"], "mrr": m["mrr@10"],
+            "plain_lin": cfg["plain"]["linear_inversion"]["token_f1_mean"],
+            "rot_lin": cfg["rotated"]["linear_inversion"]["token_f1_mean"],
+            "rot_worst": max(c["linear_inversion"]["token_f1_mean"] for c in rot),
+        }
+    failures = []
+    for doc in docs:
+        path = root / doc
+        if not path.exists():
+            continue
+        for line in path.read_text().splitlines():
+            line = line.strip()
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip().strip("*") for c in line.strip("|").split("|")]
+            if not cells:
+                continue
+            model = rows.get(CROSS_MODEL_ROWS.get(cells[0], ""))
+            if model is None:
+                continue
+            expected = [f3(model["r10"]), f3(model["mrr"]),
+                        f3(model["plain_lin"]), f3(model["rot_lin"]),
+                        f3(model["rot_worst"])]
+            for want in expected:
+                if want not in cells:
+                    failures.append((doc, f"cross-model row {cells[0]}: {want}"))
+    return failures
+
+
 def check(root: Path, docs: Tuple[str, ...] = DEFAULT_DOCS) -> List[Tuple[str, str]]:
     """Return (document, missing number) pairs. Empty means the documents agree."""
     res = load_results(root)
@@ -74,4 +134,4 @@ def check(root: Path, docs: Tuple[str, ...] = DEFAULT_DOCS) -> List[Tuple[str, s
         for number in claims:
             if number not in text:
                 failures.append((doc, number))
-    return failures
+    return failures + check_cross_model(root, docs)

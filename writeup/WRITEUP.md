@@ -65,7 +65,7 @@ Sentence-level chunking loses nine points of Recall@10 while producing 51% more 
 **Serving.** Two paths, both local:
 
 - `vaultrag/server.py` exposes `POST /search` with `{"query", "top_k"}` returning `[{"text", "score"}]`, the exact contract of Yankee AI's built-in demo server, which the app's `useLibrarySearch.ts` consumes. The service holds the key, rotates the query into the stored space, and answers.
-- `scripts/export_chroma.py` writes a raw ChromaDB directory plus a manifest naming the embedding model, which Yankee AI's **Collections → Import** reads directly. This path works without our service running, and without the key, which is exactly why it carries only the plain or quantized configurations.
+- `vaultrag export` writes a raw ChromaDB directory plus a manifest naming the embedding model, which Yankee AI's **Collections → Import** reads directly. This path works without our service running, and without the key, which is exactly why it carries only the plain or quantized configurations.
 
 ## 4. Experimental setup
 
@@ -116,7 +116,19 @@ Three findings, each of which contradicts a plausible assumption:
 - **Noise does not help at any usable level.** Between σ=0.005 and σ=0.05 recovery stays at 0.047–0.048, i.e. indistinguishable from rotation alone, while Recall@10 falls from 0.774 to 0.618. Additive isotropic noise is the wrong lever at this scale, and we report it as a negative result instead of selecting the one σ that looks good.
 - **Quantization buys storage, not privacy.** int8 leaves inversion unchanged on the plain vault (0.266 → 0.266) while costing nothing in quality; binary costs 2 points of Recall@10 and only 5 points of leakage.
 
-### 5.3 Where the rotation breaks
+### 5.3 Does the result depend on the embedding model?
+
+Yankee AI ships three embedders, so the same corpus, chunking and attack were run against each (300 questions, 600 distractor abstracts, 6,568 chunks, CPU):
+
+| embedder | dim | Recall@10 | MRR@10 | plain | rotation protected | worst rotated variant |
+|---|---|---|---|---|---|---|
+| BGE Base | 768 | 0.853 | 0.983 | 0.291 | 0.042 | 0.061 |
+| BGE Small | 384 | 0.796 | 0.968 | 0.279 | 0.037 | 0.047 |
+| Multilingual MiniLM | 384 | 0.686 | 0.933 | 0.277 | 0.078 | 0.089 |
+
+BGE Base retrieves best and the multilingual model is clearly the weakest on English text, but the privacy result barely moves: every embedder leaks about 0.28 of the text when the vault is plain and under 0.09 when it is rotated. The multilingual model is the weakest case for the protection (3.6x drop rather than 6.9x), and it is reported as such rather than left out.
+
+### 5.4 Where the rotation breaks
 
 ![alignment](../figures/alignment.png)
 
@@ -125,9 +137,11 @@ Three findings, each of which contradicts a plausible assumption:
 | mean cosine to plaintext vector | −0.02 | 0.74 | 0.77 | 0.82 | 0.86 | 0.90 | 0.97 | 1.00 |
 | tokens recovered (F1) | 0.049 | 0.067 | 0.082 | 0.121 | 0.166 | 0.203 | 0.249 | 0.266 |
 
-A few aligned pairs already recover most of the *direction* (cosine 0.74 at k=5, largely because sentence embeddings share a dominant mean direction), but recovering the *text* needs more: at k=100 the attacker is at 20.3% and at k=250 at 24.9%, essentially the unprotected baseline. The honest reading is that rotation is a speed bump that stops opportunistic inversion and buys nothing against an attacker who has already obtained a few hundred documents and their vectors.
+A few aligned pairs already recover most of the *direction* (cosine 0.74 at k=5, largely because sentence embeddings share a dominant mean direction), but recovering the *text* needs more: at k=100 the attacker is at 20.3% and at k=250 at 24.9%, essentially the unprotected baseline. The honest reading is that rotation removes the *free* attack, not the information. It stops anyone holding the public embedder and the vault file; it buys nothing against an attacker who has a few hundred aligned pairs. Across the three embedders the same holds: at 250 pairs recovery reaches 0.275, 0.268 and 0.260 respectively, with mean cosine 0.96 to 0.99 to the true plaintext vector.
 
-### 5.4 Index behaviour
+A black-box word-substitution attack, which needs to score candidates in the same space the vectors live in, recovers only 0.061, 0.024 and 0.066 from the plain vaults and cannot be applied to a rotated one at all. We report that as a negative result: it does not support the protection, it just shows the trained probe is the attack that matters.
+
+### 5.5 Index behaviour
 
 ![hnsw](../figures/hnsw.png)
 
@@ -140,7 +154,7 @@ A few aligned pairs already recover most of the *direction* (cosine 0.74 at k=5,
 
 At 12,753 vectors the graph is exact from M=16 upward, so tuning here buys latency and memory rather than accuracy — an honest finding about scale, and the reason the writeup does not claim an HNSW contribution.
 
-### 5.5 Egress
+### 5.6 Egress
 
 | Run | External connections | Instrument |
 |---|---|---|
@@ -154,7 +168,7 @@ The positive control is what makes the second row meaningful: the hook demonstra
 The contract was read out of the app's own backend, not inferred:
 
 - **Knowledge Library**: `POST /search` with `{"query", "top_k"}` → JSON array of `{"text", "score"}`.
-- **Import**: a standalone ChromaDB directory (`chroma.sqlite3`); the importer reads the collection with the most rows and re-adds the rows into its own collection, so the embedding model must match. The manifest written by `scripts/export_chroma.py` names it.
+- **Import**: a standalone ChromaDB directory (`chroma.sqlite3`); the importer reads the collection with the most rows and re-adds the rows into its own collection, so the embedding model must match. The manifest written by `vaultrag export` names it.
 - **MCP**: custom stdio or HTTP servers can be registered, which is the path for an agent that decides on its own when to query the vault.
 
 The demo runs entirely in guest mode with a local model: no account, no key, no network.
@@ -162,10 +176,10 @@ The demo runs entirely in guest mode with a local model: no account, no key, no 
 ## 7. Limitations
 
 - The corpus is public so the work is reproducible. The privacy properties measured are properties of the storage and retrieval path, not of this corpus; the attack evaluation is on held-out documents, but a private corpus would be the stronger setting and we do not claim otherwise.
-- The inversion attack is linear plus nearest-neighbour. Iterative LLM-guided inversion would likely recover more from the **plain** vault, which makes our baseline conservative; it would not obviously help against a rotated vault without aligned pairs, but we have not measured that.
+- The inversion attack is a trained linear probe, a nearest-neighbour dictionary baseline and a black-box word-substitution attack, not iterative LLM-guided inversion. Iterative inversion would likely recover more from the **plain** vault, which makes our baseline conservative; it would not obviously help against a rotated vault without aligned pairs, but we have not measured that.
 - 12,753 vectors is small for a vector-database study; HNSW results should be read as a statement about this scale.
 - Rotation is obfuscation, not cryptography. We measure its breaking point rather than asserting a security property, and the alignment curve is the evidence for that framing.
-- One machine, one embedding model, one corpus. Cross-model and cross-corpus transfer of these numbers is untested.
+- One machine, one corpus. Cross-model transfer is measured for the three embedders Yankee AI supports, on a declared 300-question subset; cross-corpus transfer is untested.
 
 ## 8. Reproducing
 

@@ -58,9 +58,9 @@ Yankee AI ships three embedders. The same corpus, chunking and attack were run a
 
 | embedder | dim | Recall@10 | MRR@10 | NDCG@10 | plain vectors | rotation protected | worst rotated variant |
 |---|---|---|---|---|---|---|---|
-| **BGE Base** | 768 | **0.853** | **0.983** | **0.870** | 0.290 | 0.042 | 0.061 |
+| **BGE Base** | 768 | **0.853** | **0.983** | **0.870** | 0.291 | 0.042 | 0.061 |
 | BGE Small | 384 | 0.796 | 0.968 | 0.822 | 0.279 | 0.037 | 0.047 |
-| Multilingual MiniLM | 384 | 0.686 | 0.932 | 0.714 | 0.277 | 0.078 | 0.089 |
+| Multilingual MiniLM | 384 | 0.686 | 0.933 | 0.714 | 0.277 | 0.078 | 0.089 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/dark/cross_model.png">
