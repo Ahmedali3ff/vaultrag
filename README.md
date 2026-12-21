@@ -37,7 +37,7 @@ Entry for the **6th World Championship in Data Science & AI (ISODS, 2026/27)** â
 
 A full write-up of the work as a page, with the figures and the video embedded: **https://ahmedali3ff.github.io/vaultrag/**
 
-The screenshots below are of that page, captured from the live URL rather than drawn.
+The screenshots below are of that page, captured from the built page rather than drawn.
 
 | | |
 |---|---|
