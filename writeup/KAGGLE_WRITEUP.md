@@ -4,6 +4,7 @@ A privacy-first agentic retrieval system for Yankee AI, with a measured breaking
 
 **Track:** Healthcare & Life Sciences
 **Team:** Ai player (Ahmed Ali, solo) — high school category
+**Project site:** https://ahmedali3ff.github.io/vaultrag/
 **Code repository:** https://github.com/Ahmedali3ff/vaultrag
 **Vector database and data:** https://github.com/Ahmedali3ff/vaultrag/releases/tag/v1.0.0
 **Video:** https://youtu.be/EKrXyKL8WGc
@@ -19,6 +20,8 @@ Every privacy-first assistant promises that your documents never leave your mach
 2. **The file on disk is not the documents.** Usually false. An embedding is not anonymous; it is a lossy copy of the text, and it can be inverted. Song and Raghunathan (2020) recovered a large fraction of input text from a single sentence embedding, and Morris et al. (2023) reconstructed near-exact text from dense retrievers.
 
 VaultRAG builds a real local retrieval system for Yankee AI on ChromaDB, then attacks its own database to find out what it actually leaks, and reports the number where the protection stops working.
+
+The readable version of this write-up, with the figures and the video, is at https://ahmedali3ff.github.io/vaultrag/. The code and the data archive are at https://github.com/Ahmedali3ff/vaultrag.
 
 ## What was built
 
