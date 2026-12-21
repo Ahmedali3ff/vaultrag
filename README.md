@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/dark/banner.png">
-  <img alt="VaultRAG: a local, key-holding ChromaDB vault for Yankee AI" src="figures/banner.png">
+  <img alt="VaultRAG: a local, key-holding ChromaDB vault for Yankee AI. A key-holding vault for Yankee AI: Recall@10 0.775 protected against 0.773 plain, 4.9% of a document's text recovered against 26.6% unprotected, 0 external connections." src="figures/banner.gif">
 </picture>
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f766e) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e) ![ChromaDB](https://img.shields.io/badge/index-ChromaDB%20cosine%20HNSW-0f766e) ![Models](https://img.shields.io/badge/embedders-3%20tested-0f766e) ![Tests](https://img.shields.io/badge/tests-58%20passing-0f766e) ![Egress](https://img.shields.io/badge/external%20connections-0-0f766e)
