@@ -116,6 +116,15 @@ pip install -e .
 vaultrag fetch && vaultrag corpus && vaultrag index && vaultrag reproduce
 ```
 
+One wrinkle for anyone comparing a fresh build against the release: document and
+chunk ids are a ten-hex prefix of the text hash, and the `v1.0.0` archive was
+built before that hash changed from sha1 to sha256. A rebuild therefore produces
+different ids for identical content, with identical chunk boundaries, identical
+counts and identical metrics. Nothing in the results depends on the id values,
+but the released vector archive carries the old ids: after `vaultrag corpus` on a
+fresh build, run `vaultrag vectors` before evaluating, or the cached vectors will
+not line up with the new chunk ids and every query will score zero.
+
 ## Licence
 
 - **This derived work** (chunking, splits, vectors, results): CC-BY-4.0, matching

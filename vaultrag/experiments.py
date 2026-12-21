@@ -51,7 +51,7 @@ def fetch_data(n: int = 2500, distractors: int = C.DEFAULT_DISTRACTORS, force: b
 
 def prepare_corpus(strategy: str = C.DEFAULT_STRATEGY, size: int = C.DEFAULT_CHUNK_WORDS,
                    distractors: int = C.DEFAULT_DISTRACTORS, questions: int = 0,
-                   variant: str | None = None) -> Dict:
+                   variant: str | None = None, force: bool = False) -> Dict:
     """questions > 0 builds a declared subset, used for the cross-model comparison.
 
     `strategy` is the chunker; `variant` is the directory the corpus is written to,
@@ -68,6 +68,14 @@ def prepare_corpus(strategy: str = C.DEFAULT_STRATEGY, size: int = C.DEFAULT_CHU
             dist = cached[-1]
     if dist.exists():
         extra = [r["text"] for r in json.loads(dist.read_text())][:distractors]
+    target = C.corpus_path(variant or strategy)
+    previous = target / "stats.json"
+    if previous.exists() and not force:
+        prev = json.loads(previous.read_text())
+        if int(prev.get("n_questions", -1)) != len(records):
+            raise ValueError(
+                f"{target} already holds a corpus built from {prev.get('n_questions')} questions; "
+                f"this run would rebuild it from {len(records)}. Pass --force to overwrite.")
     corpus = build_corpus(records, strategy=strategy, size=size, extra_texts=extra)
     save_corpus(corpus, C.corpus_path(variant or strategy))
     return {**corpus.stats, "variant": variant or strategy}

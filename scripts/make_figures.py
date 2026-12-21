@@ -179,7 +179,91 @@ def cross_model() -> None:
     plt.close(fig)
 
 
+def chunking() -> None:
+    """Two panels: what each chunking strategy costs in vectors, and what it buys."""
+    rows = json.loads((ROOT / "results/chunking.json").read_text())["rows"]
+    order = ["fixed", "recursive", "sentence"]
+    rows = sorted(rows, key=lambda r: order.index(r["strategy"]) if r["strategy"] in order else 9)
+    labels = [r["strategy"] for r in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.4))
+
+    ax = axes[0]
+    vals = [r["recall@10"] for r in rows]
+    bars = ax.bar(labels, vals, color=ACCENT, width=0.55)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.3f}", ha="center", fontsize=9, color=INK)
+    ax.set_ylim(0, 1.0)  # from zero: a truncated axis would exaggerate the gap
+    ax.set_ylabel("Recall@10")
+    ax.set_title("Retrieval, 120-question subset", fontsize=10, color=INK)
+
+    ax = axes[1]
+    n = [r["n_chunks"] for r in rows]
+    words = [r["words_per_chunk_mean"] for r in rows]
+    bars = ax.bar(labels, n, color=WARN, width=0.55)
+    for b, c, w in zip(bars, n, words):
+        ax.text(b.get_x() + b.get_width() / 2, c + 30, f"{c:,}\n{w:.0f} w", ha="center", fontsize=8, color=INK)
+    ax.set_ylim(0, max(n) * 1.22)
+    ax.set_ylabel("vectors built")
+    ax.set_title("Cost of the same corpus", fontsize=10, color=INK)
+    fig.tight_layout()
+    fig.savefig(FIG / "chunking.png")
+    plt.close(fig)
+
+
+def audit() -> None:
+    """The egress measurement: the control that proves the instrument, then the run."""
+    data = json.loads((ROOT / "results/egress_audit.json").read_text())
+    reports = {r["label"]: r for r in data["reports"]}
+    control = reports.get("positive_control", {})
+    clean = reports.get("ingest_and_query", {})
+    fig, ax = plt.subplots(figsize=(9.2, 2.9))
+    names = ["positive control\n(one real HTTPS request)", "full ingest + query cycle"]
+    vals = [control.get("external_connections", 0), clean.get("external_connections", 0)]
+    colors = [WARN, ACCENT]
+    bars = ax.barh(names, vals, color=colors, height=0.5)
+    for b, v in zip(bars, vals):
+        ax.text(v + 0.06, b.get_y() + b.get_height() / 2, str(v), va="center", fontsize=11, color=INK)
+    ax.set_xlim(0, max(vals) + 1)
+    ax.set_xlabel("external connections recorded by the audit hook")
+    kinds = ", ".join(sorted({e["event"] for e in control.get("events", [])}))
+    ax.set_title(f"instrument: sys.addaudithook  |  control caught: {kinds}", fontsize=9, color=MUTED)
+    ax.invert_yaxis()
+    fig.tight_layout()
+    fig.savefig(FIG / "audit.png")
+    plt.close(fig)
+
+
+def corpus_build() -> None:
+    """The corpus as it was built, with the counts read from the corpus itself."""
+    stats = json.loads((ROOT / "data/corpus/recursive/stats.json").read_text())
+    chunks = [json.loads(l) for l in (ROOT / "data/corpus/recursive/chunks.jsonl").open()]
+    docs_with_chunks = len({c["doc_id"] for c in chunks})
+    fig, ax = plt.subplots(figsize=(9.2, 2.6))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 3)
+    ax.axis("off")
+
+    boxes = [
+        (0.15, "PubMedQA\n1,000 questions\nwith gold paragraphs"),
+        (2.65, f"documents\n{stats['n_docs']:,}\n({docs_with_chunks:,} with chunks)"),
+        (5.15, f"chunks\n{stats['n_chunks']:,}\n{stats['words_per_chunk_mean']:.1f} words each"),
+        (7.65, "ChromaDB\n12,753 x 384-d\ncosine HNSW"),
+    ]
+    for x, label in boxes:
+        ax.add_patch(plt.Rectangle((x, 1.0), 1.9, 1.0, facecolor="white", edgecolor=ACCENT, linewidth=1.4))
+        ax.text(x + 0.95, 1.5, label, ha="center", va="center", fontsize=9, color=INK)
+    for x in (2.05, 4.55, 7.05):
+        ax.annotate("", xy=(x + 0.6, 1.5), xytext=(x, 1.5),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.2))
+    ax.text(0.15, 2.45, "What the vault was built from, and what came out of it", fontsize=11, color=INK)
+    ax.text(0.15, 0.55, "1,186 PubMed abstracts are added as distractors so Recall@K measures retrieval, not lookup.",
+            fontsize=9, color=MUTED)
+    fig.tight_layout()
+    fig.savefig(FIG / "corpus.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
-    frontier(); alignment(); hnsw(); pipeline(); cross_model()
+    frontier(); alignment(); hnsw(); pipeline(); cross_model(); chunking(); audit(); corpus_build()
     print("figures written:", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))

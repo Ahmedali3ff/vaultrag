@@ -40,6 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--size", type=int, default=C.DEFAULT_CHUNK_WORDS)
     s.add_argument("--distractors", type=int, default=C.DEFAULT_DISTRACTORS)
     s.add_argument("--questions", type=int, default=0, help="0 = all; >0 builds a declared subset")
+    s.add_argument("--force", action="store_true",
+                   help="overwrite an existing corpus built from a different question count")
 
     s = sub.add_parser("index", help="embed into ChromaDB (resumable)")
     s.add_argument("--batch", type=int, default=32)
@@ -51,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--k", type=int, default=10)
     s.add_argument("--limit", type=int, default=0)
     s.add_argument("--ef-search", type=int, default=None)
-    s.add_argument("--out", default=str(C.RESULTS / "baseline.json"))
+    s.add_argument("--out", default=None, help="default: results/baseline.json, or results/baseline_<variant>.json for a variant")
 
     s = sub.add_parser("frontier", help="retrieval quality per protection config")
     s.add_argument("--queries", type=int, default=300)
@@ -101,19 +103,32 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    try:
+        return _dispatch(argv)
+    except (ValueError, FileNotFoundError) as e:
+        print(f"vaultrag: {e}", file=sys.stderr)
+        return 2
+
+
+def _dispatch(argv=None) -> int:
     args = build_parser().parse_args(argv)
     model, strategy = args.model, (args.variant or args.strategy)
 
     if args.cmd == "fetch":
         _print(E.fetch_data(args.n, args.distractors, args.force))
     elif args.cmd == "corpus":
-        _print(E.prepare_corpus(args.strategy, args.size, args.distractors, args.questions, args.variant))
+        _print(E.prepare_corpus(args.strategy, args.size, args.distractors, args.questions, args.variant, args.force))
     elif args.cmd == "index":
         _print(E.build_index(model, strategy, args.batch, args.max_seconds))
     elif args.cmd == "vectors":
         _print(E.export_vectors(model, strategy))
     elif args.cmd == "eval":
-        _print(E.eval_baseline(model, strategy, args.k, args.limit, args.ef_search, args.out)["metrics"])
+        # a variant's metrics never overwrite the canonical full-corpus baseline
+        name = "baseline.json" if not args.variant else f"baseline_{args.variant}.json"
+        out = args.out or str(C.RESULTS / name)
+        res = E.eval_baseline(model, strategy, args.k, args.limit, args.ef_search, out)
+        _print(res["metrics"])
+        print(f"vaultrag: wrote {out}", file=sys.stderr)
     elif args.cmd == "frontier":
         _print(E.run_frontier(model, strategy, args.queries, args.key, out=args.out)["rows"])
     elif args.cmd == "attacks":

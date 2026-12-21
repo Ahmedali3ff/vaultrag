@@ -33,9 +33,29 @@ Entry for the **6th World Championship in Data Science & AI (ISODS, 2026/27)** �
 4. Serves retrieval to Yankee AI two ways: a **`POST /search` Knowledge Library service** that holds the key, or a **raw Chroma archive** the app imports with no glue code.
 5. **Measures everything**: retrieval quality, the text an inversion attack recovers, query latency, index size, and whether a single byte left the machine.
 
+## The case study page
+
+A full write-up of the work as a page, with the figures and the video embedded: **https://ahmedali3ff.github.io/vaultrag/**
+
+The screenshots below are of that page, captured from the live URL rather than drawn.
+
+| | |
+|---|---|
+| ![case study hero](figures/case-study/hero.png) | ![case study cost](figures/case-study/cost.png) |
+| The claim, stated as a number: 26.6% of a document's text recovered before protection, 4.9% after. | What the vault costs to run: 0.786 Recall@10, 0.976 MRR@10, 0.66 ms per query, 59.5 MB, no GPU. |
+| ![case study attack](figures/case-study/attack.png) | ![case study breaking point](figures/case-study/breaking.png) |
+| The attack and the 82% it takes back, with the held-out slice it is measured on. | The honest part: direction recovered and text recovered as an attacker buys aligned pairs. |
+
 ## Results (measured, not estimated)
 
 Corpus: 4,534 documents (3,348 PubMedQA gold paragraphs + 1,186 PubMed abstracts as distractors), 12,753 chunks, 384-dim, CPU only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/corpus.png">
+  <img alt="Corpus build: 1,000 PubMedQA questions to 4,534 documents to 12,753 chunks into ChromaDB" src="figures/corpus.png">
+</picture>
+
+*What the vault was built from and what came out of it, read from `data/corpus/recursive/stats.json` at figure build time. 4,422 of the 4,534 documents produce at least one chunk; the rest are too short to clear the 8-word minimum, which is the floor behind the Recall numbers below.*
 
 Baseline on all 1,000 questions: **Recall@10 0.786, MRR@10 0.976, NDCG@10 0.812, 0.66 ms per query, 59.5 MB on disk.** One floor to keep in mind when comparing: 86 of the 1,000 questions have a gold paragraph that produced no chunk (it falls under the 8-word minimum), so Recall@K for those is capped below 1.0 by construction. See the [dataset card](docs/DATASET_CARD.md). The frontier below uses a 200-question slice for speed, which is why its absolute numbers are a point lower.
 
@@ -83,6 +103,20 @@ Measured on a 120-question subset with the same embedder:
 
 Sentence-level chunking costs nine points of Recall@10 and produces 51% more vectors. Recursive packing is the default.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/chunking.png">
+  <img alt="Recall@10 and vector count for fixed, recursive and sentence chunking" src="figures/chunking.png">
+</picture>
+
+*Left: what each chunker retrieves on the same 120 questions. Right: what it costs in vectors and how many words each one carries. Sentence chunking is the worst on both axes, which is why it is not the default.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/frontier.png">
+  <img alt="Privacy against retrieval: each configuration plotted by Recall@10 and text recovered by inversion" src="figures/frontier.png">
+</picture>
+
+*The trade-off in one picture: rightward is better retrieval, upward is more text leaked. The rotated points sit almost directly above the plain ones, which is the whole result: protection moved the vertical axis and left the horizontal one alone. The noise configurations are the ones that drift left, paying recall for no measurable privacy.*
+
 **The rotation is free.** It preserves every dot product, so retrieval is unchanged (0.775 vs 0.773) while the text an attacker recovers drops by 82% (0.266 → 0.049).
 
 **Noise is not.** At every σ that stays inside the noise floor of retrieval it adds no measurable protection, and by σ=0.05 it has cost 15 points of Recall@10. Reported as a negative result rather than tuned away.
@@ -104,7 +138,21 @@ So the claim this project makes is deliberately narrow: **rotation raises the co
 
 **Nothing leaves the machine.** An audit hook records every socket connect, DNS lookup and URL open during a full ingest-and-query cycle: **0 external connections**. The same hook catches 3 events on a positive control, so a clean run means something.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/audit.png">
+  <img alt="Audit hook: 3 external connections on the positive control, 0 during the full ingest and query cycle" src="figures/audit.png">
+</picture>
+
+*The control is the point. The same instrument that records 0 for the vault records 3 for one real HTTPS request (URL open, DNS lookup, TCP connect), so the clean row is a measurement rather than an absence of instrumentation. Data: `results/egress_audit.json`.*
+
 ## Quickstart
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/cli.png">
+  <img alt="A real CLI session: vaultrag --help, the measured baseline read from results, and the claims check passing" src="figures/cli.png">
+</picture>
+
+*Not a mock-up: `scripts/make_cli_shot.py` runs these commands and draws the image from their output, so the screenshot cannot drift from the tool. It deliberately shows no latency, because a timing captured on a busy machine would contradict the measured table above.*
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
@@ -122,6 +170,8 @@ vaultrag --model bge_base --strategy recursive frontier
 vaultrag --model multilingual attacks --pool 900 --targets 250
 vaultrag reproduce            # re-derives every number in the writeup from results/
 ```
+
+One wrinkle worth stating for anyone rebuilding the corpus: document and chunk ids are a ten-hex prefix of the text hash. The published `v1.0.0` archive was built before that hash changed from sha1 to sha256, so a fresh build produces different ids for identical content, with identical chunk boundaries and identical metrics. The results table is unaffected, but a rebuild invalidates the cached vectors that carry the old ids: run `vaultrag vectors` (which re-embeds) after `vaultrag corpus`, and evaluation reproduces the same numbers. Mixing a fresh corpus with old cached vectors scores zero, which is the one way to get this wrong.
 
 Serve it to Yankee AI:
 
@@ -157,6 +207,13 @@ writeup/           the research report
 ## Honest limitations
 
 - The corpus is public so judges can reproduce it. The privacy measurements are properties of the **storage and retrieval path**, not of the corpus: they are made on a held-out slice the attacker's model never saw.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/hnsw.png">
+  <img alt="Recall@10 against brute force as ef_search grows, for three HNSW M values" src="figures/hnsw.png">
+</picture>
+
+*Where the graph stops being approximate: from M=16 upward recall against brute force is 1.000 across every ef_search, which is why this is reported as a scale finding rather than an HNSW contribution.*
+
 - 12,753 vectors is a small vault. At this size HNSW is exact at M=16 and above (see `results/hnsw_sweep.json`), so the index tuning here is about latency and memory, not accuracy.
 - The inversion attack is a trained linear probe, a nearest-neighbour dictionary baseline, and a black-box greedy word-substitution attack, not an iterative LLM-guided inversion. The greedy family reaches only 0.02 to 0.07 F1 on plain vectors and cannot run at all against rotated ones (it must score candidates in the same space), so it is reported as a negative result rather than as evidence the protection holds. Stronger attacks exist and would likely recover more from the plain vault; that makes the *plain* number conservative, not the protected one optimistic.
 - No claim is made that rotation is cryptographic. The alignment curve exists to show exactly how much it is worth.

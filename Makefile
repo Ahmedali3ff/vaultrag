@@ -50,9 +50,14 @@ check:
 
 figures:
 	$(PY) scripts/make_figures.py
+	$(PY) scripts/make_banner.py
+	$(PY) scripts/make_cli_shot.py
 	$(PY) scripts/make_cover.py
+	VAULTRAG_DARK=1 $(PY) scripts/make_figures.py
+	VAULTRAG_DARK=1 $(PY) scripts/make_banner.py
+	VAULTRAG_DARK=1 $(PY) scripts/make_cli_shot.py
 
 all: baseline frontier attacks sweep chunking export audit check
 
 clean:
-	rm -rf data/corpus data/db data/vectors /tmp/vaultrag_*
+	rm -rf data/corpus data/db data/vectors
