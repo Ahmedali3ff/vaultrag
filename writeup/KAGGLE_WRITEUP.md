@@ -32,7 +32,7 @@ A pipeline, a vault, and two ways for Yankee AI to reach it:
 
 ## Results
 
-Retrieval on 1,000 questions: **Recall@10 0.786, MRR@10 0.976, NDCG@10 0.812, 0.66 ms per query, 59.5 MB on disk**, CPU only.
+Retrieval on 1,000 questions: **Recall@10 0.786, MRR@10 0.976, NDCG@10 0.812, 0.66 ms per query, 59.5 MB on disk**, CPU only. One floor to read that number against: 86 of the 1,000 questions have a gold paragraph that produced no chunk, because it falls under the 8-word minimum, so Recall@K for those is capped below 1.0 by construction.
 
 Chunking, measured on a declared 120-question subset with the same embedder:
 
@@ -108,7 +108,7 @@ The corpus is public so the work is reproducible, but the deployment it describe
 - **Kaggle Writeup:** this document, with the track selected.
 - **Public video, 10 minutes or less, in two parts:** 6 minutes 11 seconds. Part 1 covers the vector database (data sources, chunking, embedding selection, indexing, protection, measurements). Part 2 shows the integration working: the `POST /search` service answering three real questions, an MCP tool call, and the Chroma archive importing into a fresh client. It says plainly that it shows the interface Yankee AI calls rather than the app's window, because the app is Windows-only and was not available to record.
 - **Public code repository:** the full pipeline, the protection layer, the attacks, the service, the MCP connector, and one command per experiment. Every number in this writeup is written to `results/*.json` by the script that produced it.
-- **Vector database and data:** the original data, chunks, golden set, base vectors, all results, and the raw ChromaDB archive that Yankee AI imports.
+- **Vector database and data:** the original data, chunks, golden set, all result files, and the raw ChromaDB archive that Yankee AI imports, which contains the 12,753 vectors themselves.
 - **Cover image:** in the Media Gallery, along with the architecture diagram and the three result figures.
 
 ## Limitations, stated plainly

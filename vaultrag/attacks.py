@@ -173,3 +173,70 @@ def build_vocab(texts: Sequence[str], max_terms: int = 800) -> List[str]:
     for t in texts:
         c.update(set(content_tokens(t)))
     return [w for w, _ in c.most_common(max_terms)]
+
+
+class GreedyInversion:
+    """A different family: black-box, training-free optimisation over text.
+
+    The linear attack learns a map from vectors to words using a public corpus.
+    This one learns nothing. It only needs the embedding model and the stored
+    vector: it searches for a piece of text whose embedding sits closest to the
+    target, token by token, keeping the best candidate at each step.
+
+    Its precondition is the interesting part. To score a candidate the attacker
+    must embed it *in the same space as the stored vector*. Against a rotated
+    vault without the key that is impossible, so the attack cannot even start.
+    Run with `assume_key=True` it becomes the upper bound of what this family
+    achieves if the key leaks.
+    """
+
+    def __init__(self, reference_texts: Sequence[str], vocab: Sequence[str],
+                 slots: int = 4, candidates: int = 25, targets: int = 3,
+                 model: str = "bge_small", seed: int = 0):
+        self.reference = list(reference_texts)
+        self.vocab = list(vocab)
+        self.slots, self.candidates, self.targets = slots, candidates, targets
+        self.model = model
+        self.rng = np.random.default_rng(seed)
+        self._embedder = None
+
+    def _embed(self, texts: Sequence[str]) -> np.ndarray:
+        if self._embedder is None:
+            from .embed import Embedder
+            self._embedder = Embedder(self.model)
+        return self._embedder.embed(list(texts), batch_size=64)
+
+    def run(self, target_vectors: np.ndarray, target_texts: Sequence[str],
+            cfg, key: str, assume_key: bool = False) -> Dict:
+        if cfg.rotate and not assume_key:
+            return {"name": "greedy_black_box", "config": cfg.name, "applicable": False,
+                    "reason": "candidate embeddings cannot be placed in the stored space without the key",
+                    "token_f1_mean": 0.0, "n_targets": 0}
+        n = min(self.targets, len(target_vectors))
+        idx = self.rng.choice(len(target_vectors), size=n, replace=False)
+        targets = target_vectors[idx]
+        truths = [target_texts[i] for i in idx]
+
+        # attacker's view of the target vectors
+        from .privacy import orthogonal_matrix, rotate
+        R = orthogonal_matrix(target_vectors.shape[1], key) if (cfg.rotate and assume_key) else None
+        tgt = rotate(targets, R) if R is not None else targets
+        tgt = tgt / (np.linalg.norm(tgt, axis=1, keepdims=True) + 1e-9)
+
+        scores = []
+        for j in range(n):
+            best_text = ""
+            for _ in range(self.slots):
+                picks = self.rng.choice(len(self.vocab), size=min(self.candidates, len(self.vocab)), replace=False)
+                cands = [(best_text + " " + self.vocab[p]).strip() for p in picks]
+                vecs = self._embed(cands)
+                if R is not None:
+                    vecs = rotate(vecs, R)
+                vecs = vecs / (np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-9)
+                sims = vecs @ tgt[j]
+                best_text = cands[int(np.argmax(sims))]
+            scores.append(token_f1(content_tokens(best_text), content_tokens(truths[j])))
+        return {"name": "greedy_black_box", "config": cfg.name, "applicable": True,
+                "token_f1_mean": round(float(np.mean(scores)), 4),
+                "token_f1_p90": round(_p90(scores), 4),
+                "n_targets": n, "assumed_key": bool(assume_key and cfg.rotate)}

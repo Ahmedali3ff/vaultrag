@@ -1,12 +1,29 @@
 # VaultRAG
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/banner.png">
+  <img alt="VaultRAG: a local, key-holding ChromaDB vault for Yankee AI" src="figures/banner.png">
+</picture>
+
+![License: MIT](https://img.shields.io/badge/license-MIT-0f766e) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e) ![ChromaDB](https://img.shields.io/badge/index-ChromaDB%20cosine%20HNSW-0f766e) ![Models](https://img.shields.io/badge/embedders-3%20tested-0f766e) ![Tests](https://img.shields.io/badge/tests-58%20passing-0f766e) ![Egress](https://img.shields.io/badge/external%20connections-0-0f766e)
+
 A local, key-holding ChromaDB vault for [Yankee AI](https://github.com/isods/yankeeai), and a measured answer to one question:
 
 > If a retrieval-augmented assistant has to keep sensitive documents on the user's own machine, what does privacy actually cost, and what does it actually buy?
 
 Entry for the **6th World Championship in Data Science & AI (ISODS, 2026/27)** — *Privacy-First Agentic AI with Yankee AI and Chroma DB*. Track: **Healthcare & Life Sciences**.
 
-![pipeline](figures/pipeline.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/pipeline.png">
+  <img alt="VaultRAG pipeline: fetch, chunk, embed, protect, serve to Yankee AI, all on one machine" src="figures/pipeline.png">
+</picture>
+
+## What this shows
+
+- **Privacy here is a cost curve, not a yes/no.** Vector rotation keeps retrieval identical (0.775 vs 0.773 Recall@10) and cuts the text an attacker recovers by 82% (token F1 0.266 to 0.049). It is obfuscation with a measured breaking point, not encryption.
+- **The breaking point is 250 aligned pairs.** Give an attacker matched (plaintext, stored-vector) pairs and a linear map recovers 0.25 of the text at 250 pairs, with cosine 0.96 to 0.99 to the true vector. The protection removes the *free* attack, not the information.
+- **The finding holds across all three embedders Yankee AI ships** (BGE Small, BGE Base, multilingual MiniLM): plain 0.28 recovered, rotated 0.04 to 0.08, worst-case variant 0.09.
+- **Nothing leaves the machine.** An audit hook records 0 external connections during a full ingest-and-query cycle, and 3 on a positive control, so a clean run means something.
 
 ## What it does
 
@@ -20,7 +37,7 @@ Entry for the **6th World Championship in Data Science & AI (ISODS, 2026/27)** �
 
 Corpus: 4,534 documents (3,348 PubMedQA gold paragraphs + 1,186 PubMed abstracts as distractors), 12,753 chunks, 384-dim, CPU only.
 
-Baseline on all 1,000 questions: **Recall@10 0.786, MRR@10 0.976, NDCG@10 0.812, 0.66 ms per query, 59.5 MB on disk.** The frontier below uses a 200-question slice for speed, which is why its absolute numbers are a point lower.
+Baseline on all 1,000 questions: **Recall@10 0.786, MRR@10 0.976, NDCG@10 0.812, 0.66 ms per query, 59.5 MB on disk.** One floor to keep in mind when comparing: 86 of the 1,000 questions have a gold paragraph that produced no chunk (it falls under the 8-word minimum), so Recall@K for those is capped below 1.0 by construction. See the [dataset card](docs/DATASET_CARD.md). The frontier below uses a 200-question slice for speed, which is why its absolute numbers are a point lower.
 
 HNSW at this size is exact from M=16 upward (recall@10 1.000 against brute force), so index tuning here buys latency and memory, not accuracy.
 
@@ -35,7 +52,28 @@ HNSW at this size is exact from M=16 upward (recall@10 1.000 against brute force
 | rotated + noise σ=0.02 | 0.761 | 0.964 | 0.048 |
 | rotated + noise σ=0.05 | 0.618 | 0.877 | 0.047 |
 
-Chunking, measured on a 120-question subset with the same embedder:
+### Does the result depend on the embedding model?
+
+Yankee AI ships three embedders. The same corpus, chunking and attack were run against each (300 questions, 600 distractor abstracts, 6,568 chunks; `results/cross_model_summary.json`):
+
+| embedder | dim | Recall@10 | MRR@10 | NDCG@10 | plain vectors | rotation protected | worst rotated variant |
+|---|---|---|---|---|---|---|---|
+| **BGE Base** | 768 | **0.853** | **0.983** | **0.870** | 0.290 | 0.042 | 0.061 |
+| BGE Small | 384 | 0.796 | 0.968 | 0.822 | 0.279 | 0.037 | 0.047 |
+| Multilingual MiniLM | 384 | 0.686 | 0.932 | 0.714 | 0.277 | 0.078 | 0.089 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/cross_model.png">
+  <img alt="Recall@10 and inversion token F1 for BGE Small, BGE Base and multilingual MiniLM" src="figures/cross_model.png">
+</picture>
+
+*Left: what each embedder buys on retrieval. Right: what rotation costs an attacker, same attack on each. BGE Base is the best retriever and the multilingual model the weakest on English text, but the privacy result barely moves: every embedder leaks about 0.28 of the text plain and under 0.09 protected.*
+
+The multilingual model is the weakest case for the protection (0.078 residual, 3.6x drop rather than 6.9x), and it is reported that way rather than dropped from the table.
+
+### Chunking
+
+Measured on a 120-question subset with the same embedder:
 
 | strategy | chunks | words/chunk | Recall@10 |
 |---|---|---|---|
@@ -57,7 +95,10 @@ Sentence-level chunking costs nine points of Recall@10 and produces 51% more vec
 |---|---|---|---|---|---|---|---|---|
 | tokens recovered (F1) | 0.049 | 0.067 | 0.082 | 0.121 | 0.166 | 0.203 | 0.249 | 0.266 |
 
-![alignment](figures/alignment.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/dark/alignment.png">
+  <img alt="Token F1 recovered as the number of aligned pairs grows from 0 to 250" src="figures/alignment.png">
+</picture>
 
 So the claim this project makes is deliberately narrow: **rotation raises the cost of inversion from "anyone with the public embedding model" to "someone holding a few hundred aligned pairs", and it does not survive an attacker who has them.** It is obfuscation with a measured breaking point, not cryptography, and the writeup says so in those words.
 
@@ -74,10 +115,18 @@ make index     # embed + build ChromaDB  (the only slow step)
 make all       # baseline, attacks, HNSW sweep, export, egress audit
 ```
 
+Everything above is one CLI, so an experiment can be re-run exactly as it was recorded:
+
+```bash
+vaultrag --model bge_base --strategy recursive frontier
+vaultrag --model multilingual attacks --pool 900 --targets 250
+vaultrag reproduce            # re-derives every number in the writeup from results/
+```
+
 Serve it to Yankee AI:
 
 ```bash
-python vaultrag/server.py --db data/db/bge_small_recursive --port 8765
+vaultrag serve --db data/db/bge_small_recursive --port 8765
 # Yankee AI -> Bookshelf icon -> Add Library
 #   Name:     VaultRAG
 #   Endpoint: http://127.0.0.1:8765/search
@@ -89,24 +138,27 @@ The endpoint contract is not guessed. It is taken from Yankee AI's own demo serv
 
 ```
 vaultrag/
-  corpus.py    PubMedQA + PubMed -> documents, chunks, golden set
-  embed.py     FastEmbed ONNX wrapper, pinned to Yankee AI's three models
-  index.py     ChromaDB build/query, HNSW parameters
-  privacy.py   rotation, noise, int8/binary quantization
-  attacks.py   dictionary, linear-inversion and alignment attacks
-  server.py    POST /search service for Yankee AI Knowledge Libraries
-  audit.py     network egress audit with a positive control
-scripts/       one file per experiment, all resumable
-results/       every number in the writeup, as JSON
-figures/       generated by scripts/make_figures.py
-writeup/       the research report
+  corpus.py        PubMedQA + PubMed -> documents, chunks, golden set
+  embed.py         FastEmbed ONNX wrapper, pinned to Yankee AI's three models
+  index.py         ChromaDB build/query, HNSW parameters
+  privacy.py       rotation, noise, int8/binary quantization
+  attacks.py       dictionary, linear-inversion, alignment and black-box greedy attacks
+  experiments.py   every experiment as a function the CLI calls
+  cli.py           vaultrag fetch|corpus|index|eval|frontier|attacks|sweep|audit|serve|mcp
+  server.py        POST /search service for Yankee AI Knowledge Libraries
+  audit.py         network egress audit with a positive control
+  claims.py        checks every number in the writeup against results/
+tests/             58 fast tests + one slow end-to-end test with the real model
+results/           every number in the writeup, as JSON
+figures/           generated by scripts/make_figures.py (light and dark)
+writeup/           the research report
 ```
 
 ## Honest limitations
 
 - The corpus is public so judges can reproduce it. The privacy measurements are properties of the **storage and retrieval path**, not of the corpus: they are made on a held-out slice the attacker's model never saw.
 - 12,753 vectors is a small vault. At this size HNSW is exact at M=16 and above (see `results/hnsw_sweep.json`), so the index tuning here is about latency and memory, not accuracy.
-- The inversion attack is a linear probe plus a nearest-neighbour baseline, not an iterative LLM-guided inversion. Stronger attacks exist and would likely recover more from the plain vault; that makes the *plain* number conservative, not the protected one optimistic.
+- The inversion attack is a trained linear probe, a nearest-neighbour dictionary baseline, and a black-box greedy word-substitution attack, not an iterative LLM-guided inversion. The greedy family reaches only 0.02 to 0.07 F1 on plain vectors and cannot run at all against rotated ones (it must score candidates in the same space), so it is reported as a negative result rather than as evidence the protection holds. Stronger attacks exist and would likely recover more from the plain vault; that makes the *plain* number conservative, not the protected one optimistic.
 - No claim is made that rotation is cryptographic. The alignment curve exists to show exactly how much it is worth.
 
 ## License

@@ -1,44 +1,58 @@
-# VaultRAG - one command per stage. `make all` reproduces every number in the writeup.
+# VaultRAG. `make all` reproduces every number in the writeup.
+# The pipeline lives in the `vaultrag` package; this file only orders the stages.
 PY ?= python3
-CORPUS ?= data/corpus/recursive
-DB ?= data/db/bge_small_recursive
-VECTORS ?= data/vectors/bge_small_recursive.npz
+MODEL ?= bge_small
+STRATEGY ?= recursive
+V ?= $(PY) -m vaultrag.cli --model $(MODEL) --strategy $(STRATEGY)
 
-.PHONY: setup data corpus index vectors baseline attacks sweep export audit check all
+.PHONY: install data corpus index vectors baseline frontier attacks sweep chunking export audit check figures all clean
 
-setup:
-	$(PY) -m pip install -r requirements.txt
+install:
+	$(PY) -m pip install -e ".[dev]"
 
 data:
-	curl -sSL -o data/raw/ori_pqal.json https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json
-	$(PY) scripts/fetch_pubmed_distractors.py --n 2500
+	$(V) fetch
 
 corpus: data
-	$(PY) scripts/prepare_corpus.py --strategy recursive --size 60 --distractors data/raw/pubmed_distractors.json
+	$(V) corpus
 
 index: corpus
-	$(PY) scripts/build_index.py
+	$(V) index
 
 vectors: index
-	$(PY) scripts/export_vectors.py
+	$(V) vectors
 
 baseline: index
-	$(PY) scripts/eval_retrieval.py --out results/baseline.json
+	$(V) eval
+
+frontier: vectors
+	$(V) frontier
 
 attacks: vectors
-	$(PY) scripts/run_attacks.py --out results/attacks.json
+	$(V) attacks
 
 sweep: vectors
-	$(PY) scripts/sweep_hnsw.py --out results/hnsw_sweep.json
+	$(V) sweep
+
+chunking: data
+	$(V) chunking
 
 export: index
-	$(PY) scripts/export_chroma.py
+	$(V) export
 
 audit:
-	$(PY) scripts/run_audit.py --out results/egress_audit.json
+	$(V) audit
 
 check:
+	$(PY) -m pytest -q
 	$(PY) scripts/check_slides.py
 	$(PY) scripts/check_claims.py
 
-all: baseline attacks sweep export audit check
+figures:
+	$(PY) scripts/make_figures.py
+	$(PY) scripts/make_cover.py
+
+all: baseline frontier attacks sweep chunking export audit check
+
+clean:
+	rm -rf data/corpus data/db data/vectors /tmp/vaultrag_*

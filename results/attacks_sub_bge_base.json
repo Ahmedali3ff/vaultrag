@@ -1,0 +1,379 @@
+{
+  "setup": {
+    "n_pool": 900,
+    "n_targets": 250,
+    "vocab": 500,
+    "model": "bge_base"
+  },
+  "configs": [
+    {
+      "config": {
+        "name": "plain",
+        "rotate": false,
+        "sigma": 0.0,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "plain",
+        "token_f1_mean": 0.2905,
+        "token_f1_p90": 0.4452,
+        "exact_doc_recovered": 0.028,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "plain",
+        "token_f1_mean": 0.2698,
+        "token_f1_p90": 0.5796,
+        "exact_doc_recovered": 0.152,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "plain",
+        "applicable": true,
+        "token_f1_mean": 0.0608,
+        "token_f1_p90": 0.1032,
+        "n_targets": 3,
+        "assumed_key": false
+      }
+    },
+    {
+      "config": {
+        "name": "plain_int8",
+        "rotate": false,
+        "sigma": 0.0,
+        "quant": "int8"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "plain_int8",
+        "token_f1_mean": 0.2903,
+        "token_f1_p90": 0.4444,
+        "exact_doc_recovered": 0.028,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "plain_int8",
+        "token_f1_mean": 0.2698,
+        "token_f1_p90": 0.5796,
+        "exact_doc_recovered": 0.152,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "plain_int8",
+        "applicable": true,
+        "token_f1_mean": 0.0303,
+        "token_f1_p90": 0.0727,
+        "n_targets": 3,
+        "assumed_key": false
+      }
+    },
+    {
+      "config": {
+        "name": "plain_binary",
+        "rotate": false,
+        "sigma": 0.0,
+        "quant": "binary"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "plain_binary",
+        "token_f1_mean": 0.2421,
+        "token_f1_p90": 0.3833,
+        "exact_doc_recovered": 0.012,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "plain_binary",
+        "token_f1_mean": 0.2744,
+        "token_f1_p90": 0.6006,
+        "exact_doc_recovered": 0.164,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "plain_binary",
+        "applicable": true,
+        "token_f1_mean": 0.0404,
+        "token_f1_p90": 0.0618,
+        "n_targets": 3,
+        "assumed_key": false
+      }
+    },
+    {
+      "config": {
+        "name": "rotated",
+        "rotate": true,
+        "sigma": 0.0,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rotated",
+        "token_f1_mean": 0.0422,
+        "token_f1_p90": 0.1003,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rotated",
+        "token_f1_mean": 0.0332,
+        "token_f1_p90": 0.082,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rotated",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_noise_0.005",
+        "rotate": true,
+        "sigma": 0.005,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_noise_0.005",
+        "token_f1_mean": 0.0409,
+        "token_f1_p90": 0.1,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_noise_0.005",
+        "token_f1_mean": 0.033,
+        "token_f1_p90": 0.0816,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_noise_0.005",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_noise_0.01",
+        "rotate": true,
+        "sigma": 0.01,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_noise_0.01",
+        "token_f1_mean": 0.0399,
+        "token_f1_p90": 0.1,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_noise_0.01",
+        "token_f1_mean": 0.0327,
+        "token_f1_p90": 0.082,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_noise_0.01",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_noise_0.02",
+        "rotate": true,
+        "sigma": 0.02,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_noise_0.02",
+        "token_f1_mean": 0.0415,
+        "token_f1_p90": 0.1026,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_noise_0.02",
+        "token_f1_mean": 0.0333,
+        "token_f1_p90": 0.0871,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_noise_0.02",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_noise_0.05",
+        "rotate": true,
+        "sigma": 0.05,
+        "quant": "none"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_noise_0.05",
+        "token_f1_mean": 0.0403,
+        "token_f1_p90": 0.1,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_noise_0.05",
+        "token_f1_mean": 0.0346,
+        "token_f1_p90": 0.0915,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_noise_0.05",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_int8",
+        "rotate": true,
+        "sigma": 0.0,
+        "quant": "int8"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_int8",
+        "token_f1_mean": 0.042,
+        "token_f1_p90": 0.1003,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_int8",
+        "token_f1_mean": 0.0337,
+        "token_f1_p90": 0.0858,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_int8",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    },
+    {
+      "config": {
+        "name": "rot_binary",
+        "rotate": true,
+        "sigma": 0.0,
+        "quant": "binary"
+      },
+      "linear_inversion": {
+        "name": "linear_inversion",
+        "config": "rot_binary",
+        "token_f1_mean": 0.0614,
+        "token_f1_p90": 0.1367,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "dictionary": {
+        "name": "dictionary",
+        "config": "rot_binary",
+        "token_f1_mean": 0.0374,
+        "token_f1_p90": 0.0913,
+        "exact_doc_recovered": 0.0,
+        "n_targets": 250
+      },
+      "greedy": {
+        "name": "greedy_black_box",
+        "config": "rot_binary",
+        "applicable": false,
+        "reason": "candidate embeddings cannot be placed in the stored space without the key",
+        "token_f1_mean": 0.0,
+        "n_targets": 0
+      }
+    }
+  ],
+  "alignment": [
+    {
+      "aligned_pairs": 0,
+      "mean_cosine_to_plaintext": 0.0391,
+      "linear_f1": 0.0422
+    },
+    {
+      "aligned_pairs": 5,
+      "mean_cosine_to_plaintext": 0.7047,
+      "linear_f1": 0.0866
+    },
+    {
+      "aligned_pairs": 10,
+      "mean_cosine_to_plaintext": 0.7446,
+      "linear_f1": 0.111
+    },
+    {
+      "aligned_pairs": 25,
+      "mean_cosine_to_plaintext": 0.7921,
+      "linear_f1": 0.1626
+    },
+    {
+      "aligned_pairs": 50,
+      "mean_cosine_to_plaintext": 0.8378,
+      "linear_f1": 0.1845
+    },
+    {
+      "aligned_pairs": 100,
+      "mean_cosine_to_plaintext": 0.8863,
+      "linear_f1": 0.2283
+    },
+    {
+      "aligned_pairs": 250,
+      "mean_cosine_to_plaintext": 0.9595,
+      "linear_f1": 0.275
+    }
+  ],
+  "greedy_upper_bound": {
+    "name": "greedy_black_box",
+    "config": "rotated",
+    "applicable": true,
+    "token_f1_mean": 0.0,
+    "token_f1_p90": 0.0,
+    "n_targets": 3,
+    "assumed_key": true
+  }
+}

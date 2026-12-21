@@ -1,0 +1,5219 @@
+{
+  "metrics": {
+    "recall@1": 0.3089,
+    "hit@1": 0.9767,
+    "mrr@1": 0.9767,
+    "ndcg@1": 0.9767,
+    "recall@5": 0.8311,
+    "hit@5": 0.9933,
+    "mrr@5": 0.9831,
+    "ndcg@5": 0.8697,
+    "recall@10": 0.8534,
+    "hit@10": 0.9933,
+    "mrr@10": 0.9831,
+    "ndcg@10": 0.8703,
+    "n_queries": 300,
+    "n_vectors": 6568,
+    "model": "bge_base",
+    "chunk_strategy": "recursive_sub",
+    "ef_search": null,
+    "latency_ms_mean": 1.4,
+    "db_bytes": 42205338
+  },
+  "rows": [
+    {
+      "qid": "21645374",
+      "ranked_docs": [
+        "d3650c1da0e",
+        "d7095d423eb",
+        "dafe57b993d"
+      ],
+      "gold_doc_ids": [
+        "d3650c1da0e",
+        "d7095d423eb"
+      ]
+    },
+    {
+      "qid": "16418930",
+      "ranked_docs": [
+        "dbed080aca3",
+        "d7bcdfd5691",
+        "de2e5529954",
+        "dc27ec5190d",
+        "x46ef0c421b",
+        "x81f2376ea7"
+      ],
+      "gold_doc_ids": [
+        "d7bcdfd5691",
+        "dbed080aca3",
+        "de2e5529954"
+      ]
+    },
+    {
+      "qid": "9488747",
+      "ranked_docs": [
+        "d4d99cff1aa",
+        "x2a114d7a80",
+        "x7df84f3b45",
+        "d7e08437719"
+      ],
+      "gold_doc_ids": [
+        "d4d99cff1aa",
+        "d7e08437719"
+      ]
+    },
+    {
+      "qid": "17208539",
+      "ranked_docs": [
+        "d66616e95da",
+        "d2b69f658ce",
+        "x94cb85baa6",
+        "de5e6a3fad4",
+        "xef8b155dad",
+        "d3b68a4110f",
+        "x2266f9b496",
+        "xedb6c62b68"
+      ],
+      "gold_doc_ids": [
+        "d2b69f658ce",
+        "d66616e95da",
+        "de5e6a3fad4"
+      ]
+    },
+    {
+      "qid": "10808977",
+      "ranked_docs": [
+        "d402c6194a9",
+        "xd637f450fe",
+        "dd57cf62628",
+        "d9591af51da",
+        "xe843965ce1",
+        "x15fda24bef",
+        "deabe554308"
+      ],
+      "gold_doc_ids": [
+        "d402c6194a9",
+        "d79f29504c7",
+        "d9591af51da",
+        "db66585ad03",
+        "dd57cf62628",
+        "de9babdee68"
+      ]
+    },
+    {
+      "qid": "23831910",
+      "ranked_docs": [
+        "d94132e1012",
+        "d854233c688",
+        "deff92cb35d",
+        "xd37a45c057",
+        "xfa15bfca68",
+        "d77bd0b064d",
+        "x85e6af5455",
+        "dfa84917f20",
+        "dd69d65fab0"
+      ],
+      "gold_doc_ids": [
+        "d854233c688",
+        "d94132e1012"
+      ]
+    },
+    {
+      "qid": "26037986",
+      "ranked_docs": [
+        "d38b45c86c3",
+        "d7db558ce74",
+        "d5143b0c4a0",
+        "xdc415291fb",
+        "x5eccd46873",
+        "d53763bfe77",
+        "x6a3b887d21"
+      ],
+      "gold_doc_ids": [
+        "d38b45c86c3",
+        "d5143b0c4a0",
+        "d7db558ce74"
+      ]
+    },
+    {
+      "qid": "26852225",
+      "ranked_docs": [
+        "d75ce17e8c4",
+        "d2d8ed78430",
+        "d44057ebc88",
+        "d05e4013b48",
+        "dab786e523b",
+        "x55d76c6623",
+        "x0998cdec2a",
+        "d6bcccd9e61"
+      ],
+      "gold_doc_ids": [
+        "d2d8ed78430",
+        "d6bcccd9e61",
+        "d75ce17e8c4"
+      ]
+    },
+    {
+      "qid": "17113061",
+      "ranked_docs": [
+        "d5e6a5c6932",
+        "x86bcce7867",
+        "x24f2748ba5",
+        "x7f42e7987b",
+        "d132f8bce1e"
+      ],
+      "gold_doc_ids": [
+        "d132f8bce1e",
+        "d32a15b7e7e",
+        "d5e6a5c6932"
+      ]
+    },
+    {
+      "qid": "10966337",
+      "ranked_docs": [
+        "d4605870d44",
+        "dbb036f72ed",
+        "dcf98cdff89",
+        "xd42d2e3c26"
+      ],
+      "gold_doc_ids": [
+        "d4605870d44",
+        "dbb036f72ed",
+        "dcf98cdff89"
+      ]
+    },
+    {
+      "qid": "25432938",
+      "ranked_docs": [
+        "d868f362bc4",
+        "d73fbc48170",
+        "de30d6b4686",
+        "x899e416640",
+        "dd69cc94ac0",
+        "d4c395f0a11",
+        "d78b232a02f"
+      ],
+      "gold_doc_ids": [
+        "d73fbc48170",
+        "d868f362bc4",
+        "de30d6b4686"
+      ]
+    },
+    {
+      "qid": "18847643",
+      "ranked_docs": [
+        "dae89f2b705",
+        "d6a68a4e687",
+        "deb3f93fd1e",
+        "x9fab81611f",
+        "x9425035ef9",
+        "xa543575b45",
+        "d4a4a4b04c2"
+      ],
+      "gold_doc_ids": [
+        "d6a68a4e687",
+        "dae89f2b705",
+        "deb3f93fd1e"
+      ]
+    },
+    {
+      "qid": "18239988",
+      "ranked_docs": [
+        "d8b9d764e4e",
+        "db47d056e9a",
+        "x3631c281e4",
+        "x49b90be090",
+        "d1a9f35d123",
+        "x15fda24bef",
+        "x1bce1698a5"
+      ],
+      "gold_doc_ids": [
+        "d1a9f35d123",
+        "d8b9d764e4e",
+        "db47d056e9a"
+      ]
+    },
+    {
+      "qid": "25957366",
+      "ranked_docs": [
+        "d004bafea48",
+        "d1deda57b35",
+        "xd33e54cba3",
+        "x201b677eb2",
+        "x4d08d2d237",
+        "deb7ad49d8c",
+        "d402c6194a9"
+      ],
+      "gold_doc_ids": [
+        "d004bafea48",
+        "d1deda57b35",
+        "deb7ad49d8c"
+      ]
+    },
+    {
+      "qid": "24866606",
+      "ranked_docs": [
+        "d92b28274f4",
+        "ddf28ef6b9c",
+        "dc62cf92400",
+        "d4624a39928",
+        "de5686eed33",
+        "d69ad6bcae3",
+        "x37d96b0d6e"
+      ],
+      "gold_doc_ids": [
+        "d4624a39928",
+        "d92b28274f4",
+        "ddf28ef6b9c"
+      ]
+    },
+    {
+      "qid": "26578404",
+      "ranked_docs": [
+        "dae03a1766e",
+        "d1054371541",
+        "de15c930523",
+        "dbefe89e0f9",
+        "df7290ac64b",
+        "d8aa7d54750",
+        "xacbb2f49a9",
+        "x4bcefcf9d3",
+        "xdec1f7e7a2"
+      ],
+      "gold_doc_ids": [
+        "d1054371541",
+        "dae03a1766e",
+        "dbefe89e0f9",
+        "de15c930523"
+      ]
+    },
+    {
+      "qid": "11729377",
+      "ranked_docs": [
+        "d0647daa51e",
+        "dfba5b1761a",
+        "d04ddcd7474",
+        "x99b5c4dc6a",
+        "d0c74920c4d",
+        "dd3a94c11ea",
+        "d9b642ebe31"
+      ],
+      "gold_doc_ids": [
+        "d0647daa51e",
+        "d0c74920c4d",
+        "dc78d101a2a",
+        "dfba5b1761a"
+      ]
+    },
+    {
+      "qid": "17096624",
+      "ranked_docs": [
+        "d17062f4a65",
+        "d4b630c4b61",
+        "d6b501a54b1",
+        "d04ee7f5a9e",
+        "xe7fd449d89",
+        "d0dd93107b1",
+        "d3254d6ff5b",
+        "x79f1e7cc92",
+        "dd435f98757",
+        "x4cf044f3ff"
+      ],
+      "gold_doc_ids": [
+        "d17062f4a65",
+        "d4b630c4b61",
+        "d6b501a54b1"
+      ]
+    },
+    {
+      "qid": "22694248",
+      "ranked_docs": [
+        "d208b4e22b3",
+        "d22ad14e0a0",
+        "dd2a5c54a14",
+        "x9d98a731dd",
+        "d53763bfe77"
+      ],
+      "gold_doc_ids": [
+        "d208b4e22b3",
+        "d22ad14e0a0",
+        "d53763bfe77",
+        "dd2a5c54a14"
+      ]
+    },
+    {
+      "qid": "22990761",
+      "ranked_docs": [
+        "d6d866e1432",
+        "dcb63711ccb",
+        "xaba74b115d",
+        "d1f0612dfbc",
+        "xea67e6ed1a",
+        "xd1e2f3965a"
+      ],
+      "gold_doc_ids": [
+        "d1f0612dfbc",
+        "d209c72cc93",
+        "d6d866e1432",
+        "dcb63711ccb"
+      ]
+    },
+    {
+      "qid": "19394934",
+      "ranked_docs": [
+        "d600cb81999",
+        "d9710636df2",
+        "df3be0f757a",
+        "de309afe885",
+        "de5686eed33",
+        "xfd96a2693f",
+        "dcca260ced3",
+        "deb0bbfefc4"
+      ],
+      "gold_doc_ids": [
+        "d600cb81999",
+        "d9710636df2",
+        "df3be0f757a"
+      ]
+    },
+    {
+      "qid": "11481599",
+      "ranked_docs": [
+        "d43ac3b0466",
+        "d5bf5841191",
+        "d1d0bfc952b",
+        "x61d3408b49",
+        "x4771f3edd6",
+        "xe8585d68c4"
+      ],
+      "gold_doc_ids": [
+        "d1d0bfc952b",
+        "d43ac3b0466",
+        "d5bf5841191"
+      ]
+    },
+    {
+      "qid": "21669959",
+      "ranked_docs": [
+        "d976c83bd36",
+        "d1004063d40",
+        "d46d5f05653",
+        "x1386bf3536",
+        "x2981293588",
+        "d4b2b50cccf",
+        "x1d80e84efd",
+        "x758f47e9ac"
+      ],
+      "gold_doc_ids": [
+        "d1004063d40",
+        "d46d5f05653",
+        "d976c83bd36"
+      ]
+    },
+    {
+      "qid": "23806388",
+      "ranked_docs": [
+        "d953f3a63d2",
+        "d3f246e2886",
+        "db6b2942bb0",
+        "def7c8797ae",
+        "df501389a21",
+        "db1b2ee686c"
+      ],
+      "gold_doc_ids": [
+        "d3f246e2886",
+        "d953f3a63d2",
+        "def7c8797ae"
+      ]
+    },
+    {
+      "qid": "17919952",
+      "ranked_docs": [
+        "d3c132d4ce6",
+        "da6e20f1b60",
+        "dab180099ed",
+        "dc1feaf5a1a",
+        "dab786e523b",
+        "x04b55b5c19",
+        "x0e826d4ec4"
+      ],
+      "gold_doc_ids": [
+        "d3c132d4ce6",
+        "da6e20f1b60",
+        "dab180099ed"
+      ]
+    },
+    {
+      "qid": "10966943",
+      "ranked_docs": [
+        "x81f2376ea7",
+        "dc27ec5190d"
+      ],
+      "gold_doc_ids": [
+        "da396679203",
+        "dc27ec5190d"
+      ]
+    },
+    {
+      "qid": "23690198",
+      "ranked_docs": [
+        "d0726179401",
+        "d6de94677d2",
+        "x7db5887c63",
+        "d0d70b866ac"
+      ],
+      "gold_doc_ids": [
+        "d0726179401",
+        "d0d70b866ac",
+        "d6de94677d2"
+      ]
+    },
+    {
+      "qid": "17940352",
+      "ranked_docs": [
+        "de2fe7071fc",
+        "d1f8facb577",
+        "d059ce6e175",
+        "d3513eb1d24",
+        "df2bab15cae",
+        "x89c6290d54",
+        "xea04d1ccc6",
+        "xb72dc85948",
+        "dbf847301ba"
+      ],
+      "gold_doc_ids": [
+        "d059ce6e175",
+        "d1f8facb577",
+        "de2fe7071fc"
+      ]
+    },
+    {
+      "qid": "20537205",
+      "ranked_docs": [
+        "dd64521136c",
+        "dfd71729f9f",
+        "dcda58ed753",
+        "xdf285fafb7",
+        "xa801c8fcf5",
+        "db66165947d",
+        "xca75086544",
+        "xdcde600bba",
+        "x75ab4cb964",
+        "x81b1fccebc"
+      ],
+      "gold_doc_ids": [
+        "dcda58ed753",
+        "dd64521136c",
+        "dfd71729f9f"
+      ]
+    },
+    {
+      "qid": "28707539",
+      "ranked_docs": [
+        "ddec3856e3a",
+        "xb66c32fe06",
+        "x88770cbaf9",
+        "xa6677ebcb8",
+        "dd779b91ac6",
+        "x15fda24bef"
+      ],
+      "gold_doc_ids": [
+        "d05e0925440",
+        "ddec3856e3a",
+        "de72999026c"
+      ]
+    },
+    {
+      "qid": "7482275",
+      "ranked_docs": [
+        "d24f9072942",
+        "x9cf748f916",
+        "df8906b5ec6",
+        "d5f4aa2b483",
+        "x4e4acffa3d",
+        "xdc415291fb"
+      ],
+      "gold_doc_ids": [
+        "d05d845cf2c",
+        "d24f9072942",
+        "d5f4aa2b483"
+      ]
+    },
+    {
+      "qid": "24183388",
+      "ranked_docs": [
+        "dac59e1a5c2",
+        "d0641924e81",
+        "d0f566d26e8",
+        "dc7583473d7",
+        "dc177fe8eaf",
+        "dc195271579"
+      ],
+      "gold_doc_ids": [
+        "d0641924e81",
+        "d0f566d26e8",
+        "dac59e1a5c2"
+      ]
+    },
+    {
+      "qid": "9645785",
+      "ranked_docs": [
+        "d8ce913e50f",
+        "d121491de2a",
+        "dd51c47cbbc",
+        "d49284b5a2d",
+        "daf32f3f161",
+        "d0f585f84e7",
+        "xdc415291fb"
+      ],
+      "gold_doc_ids": [
+        "d121491de2a",
+        "d8ce913e50f",
+        "dcd90cc9103"
+      ]
+    },
+    {
+      "qid": "26298839",
+      "ranked_docs": [
+        "dd70ed6ec36",
+        "d0faeffdece",
+        "d626500e824",
+        "da1b227fe67",
+        "x5083e0f024",
+        "xa876d0d657"
+      ],
+      "gold_doc_ids": [
+        "d0faeffdece",
+        "d626500e824",
+        "dd70ed6ec36"
+      ]
+    },
+    {
+      "qid": "24153338",
+      "ranked_docs": [
+        "d71a6759329",
+        "dfa6c209923",
+        "x6150e9e800",
+        "d975b235c53",
+        "x795072f5cb",
+        "xed2fb59ffd"
+      ],
+      "gold_doc_ids": [
+        "d71a6759329",
+        "d975b235c53",
+        "dfa6c209923"
+      ]
+    },
+    {
+      "qid": "18534072",
+      "ranked_docs": [
+        "d57cc19f27e",
+        "d0a1285fb2a",
+        "da65ea9e84a",
+        "d004bafea48",
+        "x4d08d2d237",
+        "x201b677eb2",
+        "d95a08f452c"
+      ],
+      "gold_doc_ids": [
+        "d0a1285fb2a",
+        "d57cc19f27e",
+        "da65ea9e84a"
+      ]
+    },
+    {
+      "qid": "8847047",
+      "ranked_docs": [
+        "da9e5a14f74",
+        "da9e057dad5",
+        "d2efe36b2f2",
+        "d0602a3c835",
+        "df2bab15cae",
+        "d437fcb944e",
+        "df76884a946",
+        "da667a738e9",
+        "x92ac9817d8"
+      ],
+      "gold_doc_ids": [
+        "d0602a3c835",
+        "da9e057dad5",
+        "da9e5a14f74"
+      ]
+    },
+    {
+      "qid": "10575390",
+      "ranked_docs": [
+        "dc2f7167ef5",
+        "db0a49b159c",
+        "d64cd649d8a",
+        "xd33e54cba3",
+        "de2630c1206",
+        "dab27325de9",
+        "x48f412bf04",
+        "d0ed684b982"
+      ],
+      "gold_doc_ids": [
+        "d3d8d7ff063",
+        "d54d28cca82",
+        "d64cd649d8a",
+        "dab27325de9",
+        "db0a49b159c",
+        "dc2f7167ef5",
+        "de2630c1206"
+      ]
+    },
+    {
+      "qid": "20084845",
+      "ranked_docs": [
+        "d0df937ca4b",
+        "d4d1bf24fa5",
+        "d7f375875ad",
+        "dc0c4c33617",
+        "x2981293588"
+      ],
+      "gold_doc_ids": [
+        "d0df937ca4b",
+        "d4d1bf24fa5",
+        "d7f375875ad",
+        "dc0c4c33617"
+      ]
+    },
+    {
+      "qid": "15703931",
+      "ranked_docs": [
+        "d659f7a9705",
+        "d67e73443b4",
+        "d0b05b8deef",
+        "xd11f733d59",
+        "xf4d9bf1a41"
+      ],
+      "gold_doc_ids": [
+        "d0b05b8deef",
+        "d659f7a9705",
+        "d67e73443b4"
+      ]
+    },
+    {
+      "qid": "18269157",
+      "ranked_docs": [
+        "d482a918af5",
+        "d1bec404d52",
+        "d2047e76d7a",
+        "xe7b7bf35fe"
+      ],
+      "gold_doc_ids": [
+        "d1bec404d52",
+        "d2047e76d7a",
+        "d482a918af5"
+      ]
+    },
+    {
+      "qid": "25489696",
+      "ranked_docs": [
+        "dd2c22ac44c",
+        "d6681f87364",
+        "da7d11b6c65",
+        "dd1a8485db4",
+        "d52908b05af",
+        "d0ed684b982",
+        "x4f21855cd0"
+      ],
+      "gold_doc_ids": [
+        "d05d2c10116",
+        "d6681f87364",
+        "d684a393a0a",
+        "da7d11b6c65",
+        "db4dc1b7623",
+        "dba60e88317",
+        "dc487b9d562",
+        "dd2c22ac44c"
+      ]
+    },
+    {
+      "qid": "14599616",
+      "ranked_docs": [
+        "dfdc9a30fe8",
+        "dbc576c902c",
+        "d7ba1ae7f11",
+        "d817a97d4cb",
+        "d0a82fd60a8",
+        "daf872adbb3",
+        "xcf796dd402",
+        "xe0bb909ba2"
+      ],
+      "gold_doc_ids": [
+        "d7ba1ae7f11",
+        "dbc576c902c",
+        "dfdc9a30fe8"
+      ]
+    },
+    {
+      "qid": "22537902",
+      "ranked_docs": [
+        "d24f03980da",
+        "d1ba503f7fd",
+        "xcd64134e35",
+        "d0602a3c835",
+        "xc7fd1c7e89",
+        "dd3c2db2f10",
+        "x1ce822f3da",
+        "x5e5cf20ea3"
+      ],
+      "gold_doc_ids": [
+        "d1ba503f7fd",
+        "d24f03980da",
+        "dace5d3f92b"
+      ]
+    },
+    {
+      "qid": "19054501",
+      "ranked_docs": [
+        "d94ebefc053",
+        "de89e0fb993",
+        "xbfb664d56e",
+        "d3db2132864",
+        "x665599bfd2",
+        "d037284db9f"
+      ],
+      "gold_doc_ids": [
+        "d3db2132864",
+        "d94ebefc053",
+        "de89e0fb993"
+      ]
+    },
+    {
+      "qid": "16432652",
+      "ranked_docs": [
+        "d30466a160a",
+        "d5e185b5998",
+        "d4d60456d08",
+        "d94132e1012",
+        "d25e5f6f343",
+        "x061a9d9ec7",
+        "d4441dd2771"
+      ],
+      "gold_doc_ids": [
+        "d30466a160a",
+        "d4d60456d08",
+        "d5e185b5998"
+      ]
+    },
+    {
+      "qid": "19504993",
+      "ranked_docs": [
+        "df8906b5ec6",
+        "d211a531450",
+        "d11f6648780",
+        "x9cf748f916",
+        "x57c92bb71d",
+        "xb57b5e9b82",
+        "d02f152b780",
+        "xdc415291fb"
+      ],
+      "gold_doc_ids": [
+        "d11f6648780",
+        "d211a531450",
+        "dd9aa812317",
+        "df8906b5ec6"
+      ]
+    },
+    {
+      "qid": "20571467",
+      "ranked_docs": [
+        "daeba341b2b",
+        "d3616956619",
+        "da38f39b429",
+        "d9f178126e0",
+        "d6234bd0a67",
+        "xf667f45df9",
+        "x0e1ec1328c"
+      ],
+      "gold_doc_ids": [
+        "d3616956619",
+        "da38f39b429",
+        "daeba341b2b"
+      ]
+    },
+    {
+      "qid": "24237112",
+      "ranked_docs": [
+        "d9a9e2a9eca",
+        "d08856c6f38",
+        "xa09eebafa4",
+        "d7b442568bd",
+        "d289ed66523",
+        "d3ebe0d9ab9",
+        "d57cc19f27e",
+        "d4b105ce6c8",
+        "xfd96a2693f"
+      ],
+      "gold_doc_ids": [
+        "d08856c6f38",
+        "d3ebe0d9ab9",
+        "d9a9e2a9eca",
+        "dffe91c09a4"
+      ]
+    },
+    {
+      "qid": "21402341",
+      "ranked_docs": [
+        "de8c09c1041",
+        "dd16c07f917",
+        "d29422b36df",
+        "xc920878295",
+        "xfb6fb2c2c2"
+      ],
+      "gold_doc_ids": [
+        "d29422b36df",
+        "dd16c07f917",
+        "de8c09c1041"
+      ]
+    },
+    {
+      "qid": "20082356",
+      "ranked_docs": [
+        "decbf753b8a",
+        "d4d32348399",
+        "daa1bb46119",
+        "x92ac9817d8",
+        "d6d167ac89a",
+        "df2bab15cae",
+        "x552158abab",
+        "xf44b33ff84",
+        "x57c92bb71d"
+      ],
+      "gold_doc_ids": [
+        "d4d32348399",
+        "daa1bb46119",
+        "decbf753b8a"
+      ]
+    },
+    {
+      "qid": "26606599",
+      "ranked_docs": [
+        "dd9b9ea4452",
+        "d55abb8cf33",
+        "dcc4640ac30",
+        "d3410d07af4",
+        "dc195271579",
+        "d9bf7bd5e31",
+        "d92124383c6",
+        "d8e2a468196",
+        "d96038e9278"
+      ],
+      "gold_doc_ids": [
+        "d1880db65b3",
+        "d55abb8cf33",
+        "d68926cd9d0",
+        "d755e5954b4",
+        "d8f4e80388c",
+        "d9a9707be07",
+        "dcc885149d9",
+        "dd9b9ea4452"
+      ]
+    },
+    {
+      "qid": "11340218",
+      "ranked_docs": [
+        "d81c828d39e",
+        "deeb8c53142",
+        "d20ffae73b0",
+        "xbe7b45ad8a",
+        "xe0967b467f",
+        "x140fc54132",
+        "d5b84245255",
+        "x7f42e7987b"
+      ],
+      "gold_doc_ids": [
+        "d20ffae73b0",
+        "d81c828d39e",
+        "deeb8c53142"
+      ]
+    },
+    {
+      "qid": "25481573",
+      "ranked_docs": [
+        "d8aa47c9db1",
+        "dc8b36dc205",
+        "x306ff9f777",
+        "x7db5887c63",
+        "x3c9f5d8623",
+        "d4c4d8a7422",
+        "d27aba67836",
+        "x8fa5f53674",
+        "x05ba7bcb0a"
+      ],
+      "gold_doc_ids": [
+        "d7b94379e6a",
+        "d8aa47c9db1",
+        "dc8b36dc205"
+      ]
+    },
+    {
+      "qid": "25277731",
+      "ranked_docs": [
+        "d739b2a6626",
+        "d19a686bffd",
+        "d243424c58e",
+        "d0cd051812e",
+        "d39ad9556e6",
+        "x9e20821d0a",
+        "d3ceac8c5a6",
+        "d0f566d26e8",
+        "x9c844c6862",
+        "x489e8e431e"
+      ],
+      "gold_doc_ids": [
+        "d0cd051812e",
+        "d19a686bffd",
+        "d739b2a6626"
+      ]
+    },
+    {
+      "qid": "25475395",
+      "ranked_docs": [
+        "dfcfe9023ac",
+        "d00c4caa654",
+        "dce21e9252b",
+        "x9be8cdff36",
+        "d7f8a1d4be2"
+      ],
+      "gold_doc_ids": [
+        "d00c4caa654",
+        "d7f8a1d4be2",
+        "dce21e9252b",
+        "dfcfe9023ac"
+      ]
+    },
+    {
+      "qid": "23177368",
+      "ranked_docs": [
+        "d7e4091645b",
+        "d3a0fc24ef3",
+        "db0323a0a56",
+        "x6a3b887d21",
+        "xfe3de17def",
+        "d31b3b9b07b",
+        "d5a0adfa15a",
+        "d1e31b9955d",
+        "d0871e93f73"
+      ],
+      "gold_doc_ids": [
+        "d1e31b9955d",
+        "d3a0fc24ef3",
+        "d7e4091645b"
+      ]
+    },
+    {
+      "qid": "17179167",
+      "ranked_docs": [
+        "dab2b239fbc",
+        "d679e31785c",
+        "df80ae9277e",
+        "df8ff849688",
+        "de44837411f",
+        "xf4d9bf1a41",
+        "xdb7af40d53",
+        "db84f588542"
+      ],
+      "gold_doc_ids": [
+        "d679e31785c",
+        "dab2b239fbc",
+        "df80ae9277e"
+      ]
+    },
+    {
+      "qid": "14612308",
+      "ranked_docs": [
+        "d5bbd425130",
+        "dd61e65f99e",
+        "x9d98a731dd",
+        "x353124f256",
+        "x2c2ad00c87",
+        "x1386bf3536",
+        "d3b288b6566",
+        "x87c6dc4ca2",
+        "xde4f94ebb6"
+      ],
+      "gold_doc_ids": [
+        "d5bbd425130",
+        "daceade2eb8",
+        "dafb8ef45b0",
+        "dd61e65f99e"
+      ]
+    },
+    {
+      "qid": "27491658",
+      "ranked_docs": [
+        "d5835beb9e8",
+        "d028dca5e28",
+        "xe3bce5ab1e",
+        "x19af9e3ba1",
+        "xc920878295",
+        "xbfdd94df0c",
+        "xfb6fb2c2c2"
+      ],
+      "gold_doc_ids": [
+        "d028dca5e28",
+        "d08b2751553",
+        "d5835beb9e8"
+      ]
+    },
+    {
+      "qid": "19822586",
+      "ranked_docs": [
+        "d6f2b65b9ce",
+        "d3b5ed23258",
+        "xdc415291fb",
+        "d7fe6e7cddd",
+        "x9cf748f916",
+        "x9b66256ec5",
+        "d197de6e893",
+        "x6882f2254d"
+      ],
+      "gold_doc_ids": [
+        "d3b5ed23258",
+        "d6f2b65b9ce",
+        "d79636a42ef"
+      ]
+    },
+    {
+      "qid": "27643961",
+      "ranked_docs": [
+        "d8d405a73a0",
+        "dc1feaf5a1a",
+        "x380df1b125",
+        "xf01b08fd51",
+        "x14214c8e87",
+        "d3943ec4b9f"
+      ],
+      "gold_doc_ids": [
+        "d13f889f75e",
+        "d1d3b6d8777",
+        "d8d405a73a0",
+        "dd3da942eeb"
+      ]
+    },
+    {
+      "qid": "23539689",
+      "ranked_docs": [
+        "d342983b726",
+        "dd060cc0f0b",
+        "x3388ccb3e8",
+        "xe8585d68c4",
+        "x2e6f787f06",
+        "x7d471e7155",
+        "d2ab79255f8",
+        "x4cf044f3ff"
+      ],
+      "gold_doc_ids": [
+        "d342983b726",
+        "dd060cc0f0b",
+        "dd355268603"
+      ]
+    },
+    {
+      "qid": "22453060",
+      "ranked_docs": [
+        "d197de6e893",
+        "d2b17f4834d",
+        "d8701fc2dd2",
+        "d241994cfdd",
+        "xa09eebafa4",
+        "d74301efb51",
+        "x94fe45b667",
+        "d064a2bb380",
+        "df7290ac64b"
+      ],
+      "gold_doc_ids": [
+        "d064a2bb380",
+        "d197de6e893",
+        "d2b17f4834d"
+      ]
+    },
+    {
+      "qid": "22227642",
+      "ranked_docs": [
+        "dc700f220d4",
+        "d70f5cec05a",
+        "debbe3eac76",
+        "x14039095e1",
+        "daa5556dcee"
+      ],
+      "gold_doc_ids": [
+        "d70f5cec05a",
+        "dc700f220d4",
+        "debbe3eac76"
+      ]
+    },
+    {
+      "qid": "12380309",
+      "ranked_docs": [
+        "dc768d1b277",
+        "d5b69914395",
+        "d8e519f8967",
+        "db08c1f8f5d",
+        "ddeec2dce43",
+        "xd0373c32ad",
+        "d3aee450ac1",
+        "d409f4f0117"
+      ],
+      "gold_doc_ids": [
+        "d5b69914395",
+        "d8e519f8967",
+        "dc768d1b277"
+      ]
+    },
+    {
+      "qid": "22186742",
+      "ranked_docs": [
+        "dd69d65fab0",
+        "x06cd171c4f",
+        "xd37a45c057",
+        "xdc415291fb",
+        "d77afe2fa91",
+        "x1ce822f3da"
+      ],
+      "gold_doc_ids": [
+        "d8ec121d6f0",
+        "dd69d65fab0"
+      ]
+    },
+    {
+      "qid": "22188074",
+      "ranked_docs": [
+        "dd899a6fb60",
+        "x05ba7bcb0a",
+        "xed76b32504",
+        "d56b40a1f28",
+        "x3ae16f8514",
+        "xff77da8da5",
+        "da9da63f40b"
+      ],
+      "gold_doc_ids": [
+        "d01ddae6517",
+        "d56b40a1f28",
+        "da9da63f40b",
+        "db8ac3b84ab",
+        "dd899a6fb60",
+        "df3c244e253"
+      ]
+    },
+    {
+      "qid": "27989969",
+      "ranked_docs": [
+        "d84b8a382fc",
+        "d77bd0b064d",
+        "da5eb7c0622",
+        "x57c92bb71d",
+        "xfca1fbcc41",
+        "x5d39c588d8",
+        "x061a9d9ec7"
+      ],
+      "gold_doc_ids": [
+        "d77bd0b064d",
+        "d84b8a382fc",
+        "da5eb7c0622"
+      ]
+    },
+    {
+      "qid": "18607272",
+      "ranked_docs": [
+        "defecc8821e",
+        "d54aa011880",
+        "dfc1fd9ecb3",
+        "xdb002c4dd0",
+        "x2a114d7a80"
+      ],
+      "gold_doc_ids": [
+        "d54aa011880",
+        "defecc8821e",
+        "dfc1fd9ecb3"
+      ]
+    },
+    {
+      "qid": "18235194",
+      "ranked_docs": [
+        "d4c57dab71d",
+        "d7688f8f256",
+        "d94ccfe4fd1",
+        "d27aba67836",
+        "dd6933fc28b",
+        "d191c4b8ddd"
+      ],
+      "gold_doc_ids": [
+        "d4c57dab71d",
+        "d94ccfe4fd1"
+      ]
+    },
+    {
+      "qid": "18049437",
+      "ranked_docs": [
+        "d1448174b4b",
+        "de5a0e8ddd8",
+        "x7df84f3b45",
+        "x3694aece77",
+        "x3048460dff",
+        "x0bb9535ff3",
+        "xed76b32504",
+        "x9d4b0e5a00"
+      ],
+      "gold_doc_ids": [
+        "d1448174b4b",
+        "d1c376bf7f4",
+        "de5a0e8ddd8"
+      ]
+    },
+    {
+      "qid": "15597845",
+      "ranked_docs": [
+        "d04a185e8c8",
+        "d7effa6b7c0",
+        "d5c9e0aa2e4",
+        "xd6f2e83538",
+        "x9be8cdff36",
+        "xc65d39c903"
+      ],
+      "gold_doc_ids": [
+        "d04a185e8c8",
+        "d5c9e0aa2e4",
+        "d7effa6b7c0"
+      ]
+    },
+    {
+      "qid": "24996865",
+      "ranked_docs": [
+        "d98af9f66c6",
+        "d8e2a468196",
+        "d94205b06be",
+        "da77f49596b",
+        "x080de9ad67",
+        "d44772798f9"
+      ],
+      "gold_doc_ids": [
+        "d8e2a468196",
+        "d98af9f66c6",
+        "dbf54abddb3"
+      ]
+    },
+    {
+      "qid": "23361217",
+      "ranked_docs": [
+        "dcc3fd14029",
+        "d697e635697",
+        "da77f49596b",
+        "d94205b06be",
+        "dc7b746a954",
+        "d4c09d6152a",
+        "x080de9ad67"
+      ],
+      "gold_doc_ids": [
+        "d4c09d6152a",
+        "dc7b746a954",
+        "dcc3fd14029"
+      ]
+    },
+    {
+      "qid": "17489316",
+      "ranked_docs": [
+        "dbf847301ba",
+        "d3513eb1d24",
+        "df2bab15cae",
+        "d059ce6e175",
+        "d1f8facb577",
+        "de2fe7071fc",
+        "x92ac9817d8",
+        "x23d3a9b7e2",
+        "xc5690cdf58",
+        "xea04d1ccc6"
+      ],
+      "gold_doc_ids": [
+        "d3513eb1d24",
+        "dbf847301ba",
+        "df2bab15cae"
+      ]
+    },
+    {
+      "qid": "14518645",
+      "ranked_docs": [
+        "df19bb36c34",
+        "d1c6fb6d8d4",
+        "d2927878bbb",
+        "de54b6afce3",
+        "d3073e5aa36",
+        "dc7583473d7",
+        "d3b5ed23258",
+        "d92124383c6"
+      ],
+      "gold_doc_ids": [
+        "d1c6fb6d8d4",
+        "d2927878bbb",
+        "df19bb36c34"
+      ]
+    },
+    {
+      "qid": "20337202",
+      "ranked_docs": [
+        "dcb702fd8ed",
+        "x7db5887c63",
+        "xb8364bc902",
+        "x7d00a6b4c4",
+        "xbba6bc8098",
+        "db85a8f4abf",
+        "x0e9446534a"
+      ],
+      "gold_doc_ids": [
+        "d6e946599e8",
+        "da3fd4dc8dc",
+        "dcb702fd8ed"
+      ]
+    },
+    {
+      "qid": "26449554",
+      "ranked_docs": [
+        "d7fe6e7cddd",
+        "db6d336dfbd",
+        "da9ec0cd85c",
+        "deae7c5e366",
+        "d05e4013b48",
+        "d5fa052e1a5",
+        "x5967d3c830"
+      ],
+      "gold_doc_ids": [
+        "d7fe6e7cddd",
+        "da9ec0cd85c",
+        "db6d336dfbd"
+      ]
+    },
+    {
+      "qid": "26215326",
+      "ranked_docs": [
+        "da4b2d28d69",
+        "dbe80901df9",
+        "xef748418c8",
+        "db85a8f4abf",
+        "xe0370a6a19"
+      ],
+      "gold_doc_ids": [
+        "da4b2d28d69",
+        "db85a8f4abf",
+        "dbe80901df9"
+      ]
+    },
+    {
+      "qid": "29112560",
+      "ranked_docs": [
+        "d0b20138c2e",
+        "x4bcefcf9d3",
+        "dab33ea7c75",
+        "dd2ee160436",
+        "dd2b3d07f05",
+        "d18a2d9b4b6",
+        "x0be472bfa8",
+        "d98b0d0a33a",
+        "dc595260966"
+      ],
+      "gold_doc_ids": [
+        "d7bf0a0aea6",
+        "d89b8cb3f6d",
+        "d8a29cbf37e",
+        "d91354e2af1",
+        "d972cbe8f74",
+        "dab33ea7c75",
+        "dd2b3d07f05",
+        "df313a59982"
+      ]
+    },
+    {
+      "qid": "24315783",
+      "ranked_docs": [
+        "d0e7ba8c811",
+        "da0138b913a",
+        "d65b6650fc5",
+        "xe843965ce1",
+        "x542cfe6f35",
+        "xf1ef84aaf4"
+      ],
+      "gold_doc_ids": [
+        "d0e7ba8c811",
+        "d65b6650fc5",
+        "da0138b913a"
+      ]
+    },
+    {
+      "qid": "9381529",
+      "ranked_docs": [
+        "d6a248ca1ec",
+        "de84a9be06b",
+        "dfccab3ae8d",
+        "x60e96383b8",
+        "x4712a29805",
+        "x1597209774",
+        "xe291d3a7af"
+      ],
+      "gold_doc_ids": [
+        "d6a248ca1ec",
+        "de84a9be06b",
+        "dfccab3ae8d"
+      ]
+    },
+    {
+      "qid": "8985020",
+      "ranked_docs": [
+        "d82b4e34591",
+        "d2b76e66661",
+        "d6d167ac89a",
+        "x8388808624",
+        "x92ac9817d8",
+        "x6a3b887d21",
+        "df53b035e76",
+        "x89c6290d54"
+      ],
+      "gold_doc_ids": [
+        "d2b76e66661",
+        "d6d167ac89a",
+        "d82b4e34591"
+      ]
+    },
+    {
+      "qid": "26708803",
+      "ranked_docs": [
+        "dcdd86983d2",
+        "d2d03a5882a",
+        "d7f78061256",
+        "d5b69914395",
+        "xf2931724c8",
+        "dfa84917f20"
+      ],
+      "gold_doc_ids": [
+        "d2d03a5882a",
+        "d7f78061256",
+        "dcdd86983d2"
+      ]
+    },
+    {
+      "qid": "22427593",
+      "ranked_docs": [
+        "d3c2819f9ab",
+        "d982b1938d3",
+        "d4c395f0a11",
+        "de2e5529954",
+        "xbfb664d56e",
+        "d7bcdfd5691",
+        "de89e0fb993"
+      ],
+      "gold_doc_ids": [
+        "d3c2819f9ab",
+        "d4c395f0a11",
+        "d982b1938d3"
+      ]
+    },
+    {
+      "qid": "11570976",
+      "ranked_docs": [
+        "d8c8ff3dd8d",
+        "da117fa4bf1",
+        "def4fb11c18",
+        "d94132e1012",
+        "d0a2d6337da",
+        "d36ab54e2a1",
+        "d60f76dc4c8",
+        "x4610c59b0b",
+        "d9ea677b824"
+      ],
+      "gold_doc_ids": [
+        "d1fba7e66f9",
+        "d47bcf79336"
+      ]
+    },
+    {
+      "qid": "19757704",
+      "ranked_docs": [
+        "db49082f903",
+        "d4cfb22d506",
+        "d88acdf7d5b",
+        "x2c451fef38",
+        "x24c8a30c06"
+      ],
+      "gold_doc_ids": [
+        "d4cfb22d506",
+        "d88acdf7d5b",
+        "db49082f903"
+      ]
+    },
+    {
+      "qid": "27592038",
+      "ranked_docs": [
+        "da1b227fe67",
+        "d527773c687",
+        "x4b2c36fb2e",
+        "d2fc5ffbcd8",
+        "xd9a436e6ea",
+        "xc583f6caf8"
+      ],
+      "gold_doc_ids": [
+        "d2fc5ffbcd8",
+        "d3d1159b953",
+        "d527773c687",
+        "d723762f150",
+        "d8ab29e1321",
+        "da1b227fe67",
+        "db66165947d"
+      ]
+    },
+    {
+      "qid": "27044366",
+      "ranked_docs": [
+        "d9e85f2718b",
+        "db83836acee",
+        "df55dfd3e70",
+        "xd5b0ac0260"
+      ],
+      "gold_doc_ids": [
+        "d9e85f2718b",
+        "db83836acee",
+        "df55dfd3e70"
+      ]
+    },
+    {
+      "qid": "9792366",
+      "ranked_docs": [
+        "d837bbac62d",
+        "d33be96a221",
+        "da9316eab5a",
+        "d8259d6cdb3",
+        "d8a42739929",
+        "x9771b27945",
+        "x520dbf17d8",
+        "xfd96a2693f"
+      ],
+      "gold_doc_ids": [
+        "d33be96a221",
+        "d837bbac62d",
+        "d8a42739929"
+      ]
+    },
+    {
+      "qid": "17562682",
+      "ranked_docs": [
+        "d5b364e6dd8",
+        "d47fb212dca",
+        "dd8d31c95f0",
+        "x9551552fb3",
+        "de5a0e8ddd8",
+        "x98945801a9"
+      ],
+      "gold_doc_ids": [
+        "d47fb212dca",
+        "d5b364e6dd8",
+        "dd8d31c95f0"
+      ]
+    },
+    {
+      "qid": "15800018",
+      "ranked_docs": [
+        "d9b30f591d4",
+        "xb58bff5e57",
+        "db809d2ef47",
+        "d308a409e19",
+        "x1e0ec12555",
+        "x5af1a1eea6",
+        "db0cb9ef9a2",
+        "d8f4716d3ed"
+      ],
+      "gold_doc_ids": [
+        "d9b30f591d4",
+        "db0cb9ef9a2"
+      ]
+    },
+    {
+      "qid": "14978612",
+      "ranked_docs": [
+        "dd1a8485db4",
+        "d52908b05af",
+        "dd2c22ac44c",
+        "d659f7a9705",
+        "d82d7ad5873",
+        "da7d11b6c65",
+        "d67e73443b4",
+        "d0b05b8deef"
+      ],
+      "gold_doc_ids": [
+        "d52908b05af",
+        "d82d7ad5873",
+        "dd1a8485db4"
+      ]
+    },
+    {
+      "qid": "18843057",
+      "ranked_docs": [
+        "d74301efb51",
+        "d8701fc2dd2",
+        "d4f75f569c3",
+        "x656ac32f19",
+        "d064a2bb380"
+      ],
+      "gold_doc_ids": [
+        "d4f75f569c3",
+        "d74301efb51",
+        "d8701fc2dd2"
+      ]
+    },
+    {
+      "qid": "23076787",
+      "ranked_docs": [
+        "d7b29bda5ac",
+        "d434adb4b03",
+        "d942349cbd6",
+        "d40ed005ba9",
+        "df768694986",
+        "x899e416640",
+        "x7710d819b1",
+        "d4fa0ea5d30",
+        "x8ad11db0d7"
+      ],
+      "gold_doc_ids": [
+        "d434adb4b03",
+        "d7b29bda5ac",
+        "d942349cbd6"
+      ]
+    },
+    {
+      "qid": "9199905",
+      "ranked_docs": [
+        "d4b637530fe",
+        "d60f76dc4c8",
+        "de9580c06a6",
+        "dbabe7e2c4e",
+        "xfa15bfca68",
+        "d108e94ef48",
+        "d9ea677b824"
+      ],
+      "gold_doc_ids": [
+        "d4b637530fe",
+        "dbabe7e2c4e",
+        "de9580c06a6"
+      ]
+    },
+    {
+      "qid": "23999452",
+      "ranked_docs": [
+        "db6709364dc",
+        "xdfbaec102b",
+        "dc016f5f70e",
+        "x5af1a1eea6",
+        "d8f4716d3ed"
+      ],
+      "gold_doc_ids": [
+        "db6709364dc",
+        "dc016f5f70e"
+      ]
+    },
+    {
+      "qid": "22534881",
+      "ranked_docs": [
+        "dac3be25685",
+        "ddf50648c9a",
+        "dff828b03a6",
+        "d5779b1e7cf",
+        "d1e73b19bf1",
+        "dfb43c7583b",
+        "dc177fe8eaf",
+        "d4b637530fe",
+        "xd97581652d"
+      ],
+      "gold_doc_ids": [
+        "d5779b1e7cf",
+        "dac3be25685",
+        "ddf50648c9a"
+      ]
+    },
+    {
+      "qid": "24785562",
+      "ranked_docs": [
+        "de2de3ae19b",
+        "d4ac3d1a4ab",
+        "dd98af0993a",
+        "xbba6bc8098",
+        "x38582d1e24"
+      ],
+      "gold_doc_ids": [
+        "d4ac3d1a4ab",
+        "dd98af0993a",
+        "de2de3ae19b"
+      ]
+    },
+    {
+      "qid": "22564465",
+      "ranked_docs": [
+        "d116027b586",
+        "d0179512354",
+        "dabb04f34e2",
+        "d2954da0159",
+        "d9591af51da",
+        "deabe554308",
+        "d402c6194a9",
+        "d1423b7a3b5"
+      ],
+      "gold_doc_ids": [
+        "d0179512354",
+        "d116027b586",
+        "dabb04f34e2",
+        "dfa55d0b0df"
+      ]
+    },
+    {
+      "qid": "27456836",
+      "ranked_docs": [
+        "d8a60d28c24",
+        "dbc3229c427",
+        "da1b50adcd6",
+        "xbbb7354be4",
+        "x9f820c513b"
+      ],
+      "gold_doc_ids": [
+        "d8a60d28c24",
+        "da1b50adcd6",
+        "dbc3229c427"
+      ]
+    },
+    {
+      "qid": "27287237",
+      "ranked_docs": [
+        "d12aced386a",
+        "d3fa2c224bc",
+        "x2e6f787f06"
+      ],
+      "gold_doc_ids": [
+        "d12aced386a",
+        "d3fa2c224bc",
+        "de12001c703"
+      ]
+    },
+    {
+      "qid": "14697414",
+      "ranked_docs": [
+        "db6b2942bb0",
+        "dcf484658e2",
+        "df501389a21",
+        "x2eb561c81d",
+        "d059ce6e175",
+        "db1b2ee686c"
+      ],
+      "gold_doc_ids": [
+        "db6b2942bb0",
+        "dcf484658e2",
+        "df501389a21"
+      ]
+    },
+    {
+      "qid": "26686513",
+      "ranked_docs": [
+        "d0f83699bf1",
+        "daa5556dcee",
+        "x6150e9e800",
+        "dbe3fa96c73",
+        "x46ef0c421b",
+        "x5e5e90b015",
+        "xe4ca4dddc8"
+      ],
+      "gold_doc_ids": [
+        "d0f83699bf1",
+        "daa5556dcee",
+        "dbe3fa96c73"
+      ]
+    },
+    {
+      "qid": "15530261",
+      "ranked_docs": [
+        "d2efe36b2f2",
+        "d840945ca89",
+        "da9e5a14f74",
+        "dee48c52635",
+        "da9e057dad5",
+        "xe884c3533e",
+        "x58991d2098",
+        "db28cb4ff80"
+      ],
+      "gold_doc_ids": [
+        "d2efe36b2f2",
+        "d840945ca89",
+        "dee48c52635"
+      ]
+    },
+    {
+      "qid": "24160268",
+      "ranked_docs": [
+        "x813ea31057",
+        "dbaf1f73820",
+        "x01d958dd49",
+        "xca75086544",
+        "x3048460dff",
+        "x8dd8197afa",
+        "d4cfb22d506",
+        "xdc415291fb",
+        "x8ad11db0d7",
+        "x11a4856f35"
+      ],
+      "gold_doc_ids": [
+        "d6031304a1b",
+        "d7741e18d46",
+        "dbaf1f73820"
+      ]
+    },
+    {
+      "qid": "21823940",
+      "ranked_docs": [
+        "dd62e615bc2",
+        "dd69cc94ac0",
+        "d78b232a02f",
+        "de30d6b4686",
+        "d4c395f0a11",
+        "x8ab22a1f66",
+        "xe0967b467f"
+      ],
+      "gold_doc_ids": [
+        "d78b232a02f",
+        "dd62e615bc2",
+        "dd69cc94ac0"
+      ]
+    },
+    {
+      "qid": "27217036",
+      "ranked_docs": [
+        "df8f5ca7af6",
+        "x78bd415f7f",
+        "d93283f7f07",
+        "d1f2be8c67a",
+        "x2b91b816a3"
+      ],
+      "gold_doc_ids": [
+        "d1f2be8c67a",
+        "d93283f7f07",
+        "df8f5ca7af6"
+      ]
+    },
+    {
+      "qid": "18565233",
+      "ranked_docs": [
+        "da5532a66a1",
+        "ddb3da63c60",
+        "d4e88e061a5",
+        "xea04d1ccc6",
+        "x24c8a30c06",
+        "x85fd9a668c",
+        "x0fddeafdac"
+      ],
+      "gold_doc_ids": [
+        "d4e88e061a5",
+        "da5532a66a1",
+        "ddb3da63c60"
+      ]
+    },
+    {
+      "qid": "19694846",
+      "ranked_docs": [
+        "de681172ce0",
+        "db0c5971a51",
+        "dc0bfacac43",
+        "x33d0ea6eaf",
+        "d51e2c220b4",
+        "x0998cdec2a",
+        "xfc88c0c9e1",
+        "d6bcccd9e61"
+      ],
+      "gold_doc_ids": [
+        "db0c5971a51",
+        "dc0bfacac43",
+        "de681172ce0"
+      ]
+    },
+    {
+      "qid": "27184293",
+      "ranked_docs": [
+        "d4da7da43f8",
+        "de05b807575",
+        "d41bff30ebb",
+        "xd633a759a0",
+        "x60e96383b8"
+      ],
+      "gold_doc_ids": [
+        "d41bff30ebb",
+        "d4da7da43f8",
+        "de05b807575"
+      ]
+    },
+    {
+      "qid": "19459018",
+      "ranked_docs": [
+        "d4f3a1c5d62",
+        "x6a3b887d21",
+        "x05994688ac",
+        "d0b05b8deef",
+        "d67e73443b4"
+      ],
+      "gold_doc_ids": [
+        "d4f3a1c5d62",
+        "d75b8a2284c"
+      ]
+    },
+    {
+      "qid": "22042121",
+      "ranked_docs": [
+        "d25e5f6f343",
+        "xee14dcc723",
+        "db809d2ef47",
+        "xdc415291fb",
+        "dd5aa24520e",
+        "d4d60456d08"
+      ],
+      "gold_doc_ids": [
+        "d25e5f6f343",
+        "db809d2ef47",
+        "dd5aa24520e"
+      ]
+    },
+    {
+      "qid": "16100194",
+      "ranked_docs": [
+        "d9900b730a6",
+        "d6c55c32cd0",
+        "d750a9bcdce",
+        "x7f42e7987b",
+        "xba1a796bd0",
+        "d81e2012514",
+        "d95a08f452c"
+      ],
+      "gold_doc_ids": [
+        "d17f224ea87",
+        "d6c55c32cd0",
+        "d6feb5880d0",
+        "d750a9bcdce",
+        "d9900b730a6"
+      ]
+    },
+    {
+      "qid": "25480629",
+      "ranked_docs": [
+        "d4809fa2fe5",
+        "d65ed6b58b4",
+        "xef8b155dad",
+        "xe7b7bf35fe",
+        "d63605029e5",
+        "x3f7dc66471"
+      ],
+      "gold_doc_ids": [
+        "d4809fa2fe5",
+        "d65ed6b58b4",
+        "d9ab106a251"
+      ]
+    },
+    {
+      "qid": "17453263",
+      "ranked_docs": [
+        "d31d57945c0",
+        "d723d20621a",
+        "d719951857c",
+        "d58989dc83a",
+        "xaba74b115d",
+        "xa652d08423",
+        "d9ab352d955",
+        "d491d5a6389"
+      ],
+      "gold_doc_ids": [
+        "d31d57945c0",
+        "d58989dc83a",
+        "d6654f0bda6",
+        "d719951857c",
+        "d723d20621a"
+      ]
+    },
+    {
+      "qid": "18322741",
+      "ranked_docs": [
+        "ddec6242e99",
+        "d63605029e5",
+        "d3b288b6566",
+        "d4809fa2fe5",
+        "xdc415291fb",
+        "x5e5e90b015"
+      ],
+      "gold_doc_ids": [
+        "d3b288b6566",
+        "d63605029e5",
+        "ddec6242e99"
+      ]
+    },
+    {
+      "qid": "19106867",
+      "ranked_docs": [
+        "d600cb81999",
+        "d9710636df2",
+        "de5686eed33",
+        "xb6eb4f8e7a",
+        "df3be0f757a",
+        "db8c8494197",
+        "dc62cf92400"
+      ],
+      "gold_doc_ids": [
+        "dae402166bc",
+        "dcca260ced3",
+        "de5686eed33"
+      ]
+    },
+    {
+      "qid": "25691513",
+      "ranked_docs": [
+        "dfdcfa57b91",
+        "d191c4b8ddd",
+        "x6760f9bd8a",
+        "d6727a73080",
+        "x4b2c36fb2e",
+        "x7ae075f532",
+        "d5e1a16d22a"
+      ],
+      "gold_doc_ids": [
+        "d191c4b8ddd",
+        "d5e1a16d22a",
+        "d6727a73080",
+        "dfdcfa57b91"
+      ]
+    },
+    {
+      "qid": "11035130",
+      "ranked_docs": [
+        "d417b0dbe71",
+        "dd7c2373f03",
+        "d4331b936ee",
+        "xd8cb12b441",
+        "x99ce42b1b0",
+        "x4610c59b0b"
+      ],
+      "gold_doc_ids": [
+        "d417b0dbe71",
+        "d4331b936ee",
+        "dd7c2373f03",
+        "ddad91cc29d"
+      ]
+    },
+    {
+      "qid": "19409117",
+      "ranked_docs": [
+        "da6ec5afd37",
+        "d08425027c9",
+        "dd26990c90d",
+        "x5cf46c4c6e",
+        "dcd7ae2202d",
+        "d3761488b8f",
+        "d8e57cd0fa9",
+        "x2e6e3e6a23"
+      ],
+      "gold_doc_ids": [
+        "d08425027c9",
+        "da6ec5afd37",
+        "dd26990c90d"
+      ]
+    },
+    {
+      "qid": "21900017",
+      "ranked_docs": [
+        "d2d820dbf5d",
+        "d8e96df959e",
+        "d6fa093ffa2",
+        "x8ad11db0d7",
+        "xd0889d65b5",
+        "x7085972cd4"
+      ],
+      "gold_doc_ids": [
+        "d2d820dbf5d",
+        "d6fa093ffa2",
+        "d8e96df959e"
+      ]
+    },
+    {
+      "qid": "16968876",
+      "ranked_docs": [
+        "d2f11558c4f",
+        "d4cb9f31d01",
+        "d8862a3f7d2",
+        "d69bcea1619",
+        "x5fa7712b6c",
+        "x8f07202306",
+        "x55d76c6623",
+        "db124de4465"
+      ],
+      "gold_doc_ids": [
+        "d2f11558c4f",
+        "d4cb9f31d01",
+        "db93cb6fcd4"
+      ]
+    },
+    {
+      "qid": "18540901",
+      "ranked_docs": [
+        "d4aad84433c",
+        "d5a80f99ca9",
+        "x4083bb1134",
+        "de5117453e7",
+        "d2e2b77961a",
+        "d94827bb76c",
+        "x457ae86cd1",
+        "x9b66256ec5",
+        "d9ab352d955",
+        "xb10f4fd39d"
+      ],
+      "gold_doc_ids": [
+        "d4aad84433c",
+        "d5a80f99ca9"
+      ]
+    },
+    {
+      "qid": "27448572",
+      "ranked_docs": [
+        "dab83358ff2",
+        "df9e53b20f3",
+        "x380df1b125",
+        "d48f04ff385"
+      ],
+      "gold_doc_ids": [
+        "d48f04ff385",
+        "dab83358ff2",
+        "df9e53b20f3"
+      ]
+    },
+    {
+      "qid": "17621202",
+      "ranked_docs": [
+        "d3aee450ac1",
+        "db08c1f8f5d",
+        "ddeec2dce43",
+        "dd842dd06a2",
+        "xdc415291fb",
+        "x57c92bb71d"
+      ],
+      "gold_doc_ids": [
+        "d3aee450ac1",
+        "d6fad72faae",
+        "db08c1f8f5d",
+        "dd842dd06a2",
+        "ddeec2dce43"
+      ]
+    },
+    {
+      "qid": "25987398",
+      "ranked_docs": [
+        "d7d910284b9",
+        "ddfc4930ec7",
+        "d47484873ae",
+        "x5cf46c4c6e",
+        "de9aa2fee78"
+      ],
+      "gold_doc_ids": [
+        "d47484873ae",
+        "d7d910284b9",
+        "ddfc4930ec7"
+      ]
+    },
+    {
+      "qid": "16816043",
+      "ranked_docs": [
+        "df65502abc4",
+        "d320fdfe1a6",
+        "d54fd01cd69",
+        "d3254d6ff5b",
+        "x9cf748f916",
+        "dbf43d4340f",
+        "d3073e5aa36"
+      ],
+      "gold_doc_ids": [
+        "d320fdfe1a6",
+        "d54fd01cd69",
+        "df65502abc4"
+      ]
+    },
+    {
+      "qid": "12920330",
+      "ranked_docs": [
+        "dc1feaf5a1a",
+        "d5e0a0eed47",
+        "d5d5181cf7d",
+        "dab786e523b",
+        "dfe74b6245d",
+        "x380df1b125",
+        "d97850063ed",
+        "d5a33c8cf07",
+        "dc808abd208"
+      ],
+      "gold_doc_ids": [
+        "d5d5181cf7d",
+        "d5e0a0eed47",
+        "dc1feaf5a1a"
+      ]
+    },
+    {
+      "qid": "23497210",
+      "ranked_docs": [
+        "dea67d4155c",
+        "dd572e1b135",
+        "d4626e0c350",
+        "x24c8a30c06",
+        "x7db5887c63"
+      ],
+      "gold_doc_ids": [
+        "d4626e0c350",
+        "dd572e1b135",
+        "dea67d4155c"
+      ]
+    },
+    {
+      "qid": "21952349",
+      "ranked_docs": [
+        "d6af13f7b74",
+        "d503d33275f",
+        "xd0889d65b5",
+        "d2d820dbf5d",
+        "xb4a8316fa9",
+        "d8e96df959e",
+        "x4bb74cdfa8"
+      ],
+      "gold_doc_ids": [
+        "d503d33275f",
+        "d6af13f7b74"
+      ]
+    },
+    {
+      "qid": "21712147",
+      "ranked_docs": [
+        "da338cd1f41",
+        "d1d2e75a9ed",
+        "xcfb6abe231",
+        "dc595260966",
+        "xac2bd7508d",
+        "xa042ba6cae",
+        "xdf285fafb7"
+      ],
+      "gold_doc_ids": [
+        "d1d2e75a9ed",
+        "d59f4a30b94",
+        "da338cd1f41",
+        "dc595260966"
+      ]
+    },
+    {
+      "qid": "25311479",
+      "ranked_docs": [
+        "d1423b7a3b5",
+        "d83314f9495",
+        "deabe554308",
+        "xd637f450fe",
+        "xd633a759a0",
+        "xd33e54cba3",
+        "d116027b586",
+        "d402c6194a9"
+      ],
+      "gold_doc_ids": [
+        "d1423b7a3b5",
+        "d77c75f0275",
+        "d83314f9495"
+      ]
+    },
+    {
+      "qid": "20602784",
+      "ranked_docs": [
+        "deabe554308",
+        "xd637f450fe",
+        "d2954da0159",
+        "dc9941e8100",
+        "d41e4546c72"
+      ],
+      "gold_doc_ids": [
+        "dc9941e8100",
+        "deabe554308"
+      ]
+    },
+    {
+      "qid": "12836106",
+      "ranked_docs": [
+        "dcc56da6e48",
+        "de54b6afce3",
+        "dd9aa812317",
+        "d9e85f2718b",
+        "deb0bbfefc4",
+        "x98945801a9",
+        "x361dde6ab5"
+      ],
+      "gold_doc_ids": [
+        "dca57e0c345",
+        "dcc56da6e48",
+        "deb0bbfefc4"
+      ]
+    },
+    {
+      "qid": "25588461",
+      "ranked_docs": [
+        "d037284db9f",
+        "d8efa40a195",
+        "xc51d40143d",
+        "d5a2be38c77",
+        "dfbbecd4453",
+        "xbed45a8346",
+        "xa876d0d657"
+      ],
+      "gold_doc_ids": [
+        "d037284db9f",
+        "d8efa40a195",
+        "dfbbecd4453"
+      ]
+    },
+    {
+      "qid": "19299238",
+      "ranked_docs": [
+        "d7b65ae0c17",
+        "xb2ef5e74a7",
+        "d647b846a60",
+        "x4bababf3f6",
+        "de5ec3b3359"
+      ],
+      "gold_doc_ids": [
+        "d647b846a60",
+        "d7b65ae0c17",
+        "de5ec3b3359"
+      ]
+    },
+    {
+      "qid": "22706226",
+      "ranked_docs": [
+        "db28cb4ff80",
+        "dca8057d270",
+        "dc2f7167ef5",
+        "d0ed684b982",
+        "x03fe023ec9",
+        "x0f6581f004",
+        "x0e9446534a"
+      ],
+      "gold_doc_ids": [
+        "d0ed684b982",
+        "db28cb4ff80",
+        "dca8057d270"
+      ]
+    },
+    {
+      "qid": "12913878",
+      "ranked_docs": [
+        "d97f76a1576",
+        "d1cf22df4b2",
+        "x11db074d2e",
+        "x89c6290d54",
+        "xea04d1ccc6",
+        "dd2e1be1468",
+        "x4f21855cd0",
+        "xe4ca4dddc8"
+      ],
+      "gold_doc_ids": [
+        "d1cf22df4b2",
+        "d97f76a1576",
+        "dd2e1be1468"
+      ]
+    },
+    {
+      "qid": "16769333",
+      "ranked_docs": [
+        "daebdd0cbc1",
+        "d441a617c12",
+        "dd1910982e4",
+        "x489e8e431e",
+        "x14039095e1",
+        "xfa15bfca68",
+        "x4083bb1134",
+        "dfa84917f20",
+        "xf2931724c8"
+      ],
+      "gold_doc_ids": [
+        "daebdd0cbc1",
+        "dd1910982e4",
+        "dfa84917f20"
+      ]
+    },
+    {
+      "qid": "22497340",
+      "ranked_docs": [
+        "d75c8ec076a",
+        "d2eb52412ba",
+        "d5a752e86a4",
+        "de89e0fb993",
+        "dc177fe8eaf",
+        "d3db2132864",
+        "xc583f6caf8",
+        "xb779c6e78e"
+      ],
+      "gold_doc_ids": [
+        "d2eb52412ba",
+        "d5a752e86a4",
+        "d75c8ec076a"
+      ]
+    },
+    {
+      "qid": "10223070",
+      "ranked_docs": [
+        "d9cb4c72e14",
+        "d91b9744078",
+        "d77457ca55d",
+        "x0e9446534a",
+        "d53763bfe77",
+        "d34231da700",
+        "x3642a3f48f"
+      ],
+      "gold_doc_ids": [
+        "d36d5bcc8c4",
+        "d39fc317563",
+        "d77457ca55d",
+        "d91b9744078",
+        "d9cb4c72e14"
+      ]
+    },
+    {
+      "qid": "8566975",
+      "ranked_docs": [
+        "de6ca49522c",
+        "dcfcd06d905",
+        "d1514bddc3f",
+        "x171cee2337",
+        "xdb7af40d53",
+        "x3694aece77"
+      ],
+      "gold_doc_ids": [
+        "d1514bddc3f",
+        "d49f2ee3a4b",
+        "dcfcd06d905",
+        "de6ca49522c"
+      ]
+    },
+    {
+      "qid": "25186850",
+      "ranked_docs": [
+        "d69ad6bcae3",
+        "dc62cf92400",
+        "d49284b5a2d",
+        "dd51c47cbbc",
+        "d121491de2a",
+        "ddf28ef6b9c",
+        "d0892b718e8",
+        "d9fd0d6dab8"
+      ],
+      "gold_doc_ids": [
+        "d5334ea784b",
+        "d69ad6bcae3",
+        "dc62cf92400"
+      ]
+    },
+    {
+      "qid": "9427037",
+      "ranked_docs": [
+        "dbda938e2ec",
+        "d2d42914599",
+        "dbafb8673fe",
+        "x672987730f",
+        "d3513eb1d24",
+        "d8c84cdf37f",
+        "d3b9574d530",
+        "d5b84245255"
+      ],
+      "gold_doc_ids": [
+        "d2d42914599",
+        "dbafb8673fe",
+        "dbda938e2ec"
+      ]
+    },
+    {
+      "qid": "28359277",
+      "ranked_docs": [
+        "df768694986",
+        "d4dd0fbadf3",
+        "xd633a759a0",
+        "da65ea9e84a",
+        "xe6e7e32d2a",
+        "x2a114d7a80",
+        "x1ec0afb8f8",
+        "x123c5a9396"
+      ],
+      "gold_doc_ids": [
+        "d1ef65d3282",
+        "d4dd0fbadf3",
+        "df768694986"
+      ]
+    },
+    {
+      "qid": "11411430",
+      "ranked_docs": [
+        "da601609ebc",
+        "d493daae00e",
+        "d27917c0383",
+        "x0f6581f004",
+        "x9be8cdff36"
+      ],
+      "gold_doc_ids": [
+        "d27917c0383",
+        "d493daae00e",
+        "da601609ebc"
+      ]
+    },
+    {
+      "qid": "16956164",
+      "ranked_docs": [
+        "d56206e8542",
+        "d035b35d4ef",
+        "d8ce1102948",
+        "deabe554308",
+        "d77c75f0275",
+        "d1423b7a3b5",
+        "x4771f3edd6"
+      ],
+      "gold_doc_ids": [
+        "d035b35d4ef",
+        "d56206e8542",
+        "d8ce1102948"
+      ]
+    },
+    {
+      "qid": "15687156",
+      "ranked_docs": [
+        "da77f49596b",
+        "d94205b06be",
+        "d697e635697",
+        "dcc3fd14029",
+        "dbf54abddb3",
+        "d98af9f66c6",
+        "d8e2a468196",
+        "dee759cab21"
+      ],
+      "gold_doc_ids": [
+        "d697e635697",
+        "d94205b06be",
+        "da77f49596b"
+      ]
+    },
+    {
+      "qid": "28127977",
+      "ranked_docs": [
+        "d027ff6c3c5",
+        "d1ce9a9a524",
+        "x130ed746f3",
+        "xca32f307e3",
+        "xdf9d568fde"
+      ],
+      "gold_doc_ids": [
+        "d027ff6c3c5",
+        "d1ce9a9a524"
+      ]
+    },
+    {
+      "qid": "16809243",
+      "ranked_docs": [
+        "d70c4a56a88",
+        "dbb6cd8dd5d",
+        "d9ab352d955",
+        "de54b6afce3",
+        "dd9f33dd319",
+        "xb8364bc902"
+      ],
+      "gold_doc_ids": [
+        "d70c4a56a88",
+        "d9ab352d955",
+        "dbb6cd8dd5d"
+      ]
+    },
+    {
+      "qid": "17276182",
+      "ranked_docs": [
+        "d94827bb76c",
+        "d2e2b77961a",
+        "d70918ff2cb",
+        "d4e0f7bcf33",
+        "dac874dca4c",
+        "xea67e6ed1a",
+        "x3e427d5d7d"
+      ],
+      "gold_doc_ids": [
+        "d2e2b77961a",
+        "d70918ff2cb",
+        "d94827bb76c",
+        "dac874dca4c"
+      ]
+    },
+    {
+      "qid": "21123461",
+      "ranked_docs": [
+        "d05305b0214",
+        "d18d992b395",
+        "defcfa39747",
+        "xca32f307e3",
+        "xdc03017f6e",
+        "x7c91cf4a6c"
+      ],
+      "gold_doc_ids": [
+        "d05305b0214",
+        "d18d992b395",
+        "d3ec829869f",
+        "defcfa39747"
+      ]
+    },
+    {
+      "qid": "22428608",
+      "ranked_docs": [
+        "d3e5b8316a1",
+        "dda3a0c9c47",
+        "df67a78b042",
+        "xf667f45df9",
+        "xea67e6ed1a",
+        "xfe3de17def",
+        "x0834e3fe5a",
+        "xd0889d65b5"
+      ],
+      "gold_doc_ids": [
+        "d3e5b8316a1",
+        "dda3a0c9c47",
+        "df67a78b042"
+      ]
+    },
+    {
+      "qid": "27858166",
+      "ranked_docs": [
+        "d39ad9556e6",
+        "de9aa2fee78",
+        "dac49caafac",
+        "d739b2a6626",
+        "ddfc4930ec7",
+        "d7d910284b9",
+        "xf667f45df9"
+      ],
+      "gold_doc_ids": [
+        "d39ad9556e6",
+        "dac49caafac",
+        "de9aa2fee78"
+      ]
+    },
+    {
+      "qid": "23791827",
+      "ranked_docs": [
+        "d6a70e7f54f",
+        "x9f875ae700",
+        "d2e7bc75cbf",
+        "x80ba508ed9",
+        "d02f152b780",
+        "x8388808624",
+        "de05b807575"
+      ],
+      "gold_doc_ids": [
+        "d02f152b780",
+        "d2e7bc75cbf",
+        "d6a70e7f54f"
+      ]
+    },
+    {
+      "qid": "18243752",
+      "ranked_docs": [
+        "d5a0adfa15a",
+        "dbe4d80773d",
+        "db0323a0a56",
+        "d31b3b9b07b",
+        "d7e4091645b",
+        "d3a0fc24ef3",
+        "x89c6290d54",
+        "d1e31b9955d"
+      ],
+      "gold_doc_ids": [
+        "d5a0adfa15a",
+        "d8aacbec6d4",
+        "dbe4d80773d"
+      ]
+    },
+    {
+      "qid": "17279467",
+      "ranked_docs": [
+        "dde9cbd2b30",
+        "x4bababf3f6",
+        "d6b516f1630",
+        "x2e6e3e6a23",
+        "d243424c58e",
+        "xbe5f00fcb7",
+        "d7b65ae0c17",
+        "x0c0f785cee"
+      ],
+      "gold_doc_ids": [
+        "d243424c58e",
+        "d6b516f1630",
+        "d9b473d14b6",
+        "dde9cbd2b30"
+      ]
+    },
+    {
+      "qid": "22758782",
+      "ranked_docs": [
+        "d19a0b828e5",
+        "dd1430ca40f",
+        "da2f6604231",
+        "x847ae9e6f8",
+        "x79931ca5f9",
+        "x90bcea5307"
+      ],
+      "gold_doc_ids": [
+        "d19a0b828e5",
+        "da2f6604231",
+        "dd1430ca40f"
+      ]
+    },
+    {
+      "qid": "15223725",
+      "ranked_docs": [
+        "d3146314bda",
+        "d0d41602291",
+        "x2b2cf06a26",
+        "x7ae075f532",
+        "xb1fd47369f",
+        "xaba74b115d",
+        "d67ffe9358d"
+      ],
+      "gold_doc_ids": [
+        "d0d41602291",
+        "d3146314bda",
+        "d67ffe9358d"
+      ]
+    },
+    {
+      "qid": "19482903",
+      "ranked_docs": [
+        "dff0281c128",
+        "dff828b03a6",
+        "d4b2f72f1fa",
+        "dab145cbc1a",
+        "dfd5354a4fd",
+        "xfe3de17def",
+        "xe7a827f52c",
+        "xa6677ebcb8",
+        "d6785c2a489",
+        "x8ad11db0d7"
+      ],
+      "gold_doc_ids": [
+        "d4b2f72f1fa",
+        "d9dd977972f",
+        "dab145cbc1a",
+        "dfd5354a4fd",
+        "dff0281c128",
+        "dff828b03a6"
+      ]
+    },
+    {
+      "qid": "25752912",
+      "ranked_docs": [
+        "dc13fea2520",
+        "dd9f33dd319",
+        "d8f526b8736",
+        "d7bd4a6fdb4",
+        "d3a8cee2a5c",
+        "d47f2ba4fb6",
+        "d22f86532d3",
+        "x0e9446534a",
+        "d34231da700"
+      ],
+      "gold_doc_ids": [
+        "d3a8cee2a5c",
+        "d7bd4a6fdb4",
+        "d8f526b8736",
+        "dc13fea2520",
+        "dc1425623d3",
+        "dc621da911e",
+        "dd9f33dd319"
+      ]
+    },
+    {
+      "qid": "21946341",
+      "ranked_docs": [
+        "da47c5160c8",
+        "d4e0f7bcf33",
+        "x5e5e90b015",
+        "d94827bb76c",
+        "d70918ff2cb",
+        "xe0967b467f",
+        "df33a738ea1"
+      ],
+      "gold_doc_ids": [
+        "d4e0f7bcf33",
+        "da47c5160c8",
+        "df33a738ea1"
+      ]
+    },
+    {
+      "qid": "16428354",
+      "ranked_docs": [
+        "d2cc97e1818",
+        "d97424a3915",
+        "d7440bf327e",
+        "xd0373c32ad",
+        "d3f72996235",
+        "xb8364bc902"
+      ],
+      "gold_doc_ids": [
+        "d2cc97e1818",
+        "d7440bf327e",
+        "d97424a3915"
+      ]
+    },
+    {
+      "qid": "19302863",
+      "ranked_docs": [
+        "dd668714c45",
+        "d36440c89aa",
+        "xdc415291fb",
+        "x57c92bb71d",
+        "x061a9d9ec7",
+        "x0f6581f004"
+      ],
+      "gold_doc_ids": [
+        "d36440c89aa",
+        "d62a20fc3b7",
+        "dd668714c45"
+      ]
+    },
+    {
+      "qid": "24245816",
+      "ranked_docs": [
+        "d97d899700a",
+        "db8292da6cc",
+        "d28ec96368c",
+        "d652aa7a097",
+        "d1a7a1bb454",
+        "d61a2f5309e",
+        "d71613c3ac3",
+        "db5a295e2ba"
+      ],
+      "gold_doc_ids": [
+        "d652aa7a097",
+        "d97d899700a",
+        "db8292da6cc"
+      ]
+    },
+    {
+      "qid": "24666444",
+      "ranked_docs": [
+        "d62e62bbe35",
+        "d68fa5d7f12",
+        "x1ce822f3da",
+        "de2ca7f1adf",
+        "d1880db65b3",
+        "xa0841196b2",
+        "xfe3de17def",
+        "x79f1e7cc92"
+      ],
+      "gold_doc_ids": [
+        "d62e62bbe35",
+        "d68fa5d7f12",
+        "de2ca7f1adf"
+      ]
+    },
+    {
+      "qid": "19913785",
+      "ranked_docs": [
+        "d3265cdc06d",
+        "d9e511a12a6",
+        "d30ee23b58b",
+        "dcd7ae2202d",
+        "ded916f548d",
+        "d89d9edb2c0",
+        "xfa15bfca68",
+        "dd3a94c11ea"
+      ],
+      "gold_doc_ids": [
+        "d033ab72e0e",
+        "d30ee23b58b",
+        "d3265cdc06d",
+        "d89d9edb2c0",
+        "d9e511a12a6",
+        "da7bd3ebfcb",
+        "dc007756d2b",
+        "dcd7ae2202d",
+        "ded916f548d"
+      ]
+    },
+    {
+      "qid": "1571683",
+      "ranked_docs": [
+        "d124e118cb8",
+        "d2ab79255f8",
+        "d9015a093d5",
+        "x0279332584",
+        "x3694aece77",
+        "x171cee2337",
+        "xbf157f2757"
+      ],
+      "gold_doc_ids": [
+        "d124e118cb8",
+        "d2ab79255f8",
+        "d307720bd1f",
+        "d9015a093d5",
+        "ddb3eddbfbe",
+        "def7efa4cc6"
+      ]
+    },
+    {
+      "qid": "15631914",
+      "ranked_docs": [
+        "d0a82fd60a8",
+        "d817a97d4cb",
+        "daf872adbb3",
+        "xc485e3b3ce",
+        "x89c6290d54"
+      ],
+      "gold_doc_ids": [
+        "d0a82fd60a8",
+        "d817a97d4cb",
+        "daf872adbb3"
+      ]
+    },
+    {
+      "qid": "11970923",
+      "ranked_docs": [
+        "d5d348e6fff",
+        "dffcb9edb62",
+        "d46d2da3d0e",
+        "xaef1f67ea8",
+        "x9b66256ec5",
+        "x665599bfd2",
+        "x140fc54132",
+        "x0748edf0e5"
+      ],
+      "gold_doc_ids": [
+        "d46d2da3d0e",
+        "d5d348e6fff",
+        "dffcb9edb62"
+      ]
+    },
+    {
+      "qid": "20121683",
+      "ranked_docs": [
+        "dad85ad7ced",
+        "d9fd0d6dab8",
+        "d96658294de",
+        "d2cc97e1818",
+        "x4d08d2d237",
+        "x201b677eb2",
+        "xa09eebafa4"
+      ],
+      "gold_doc_ids": [
+        "d42aaa2f79f",
+        "d5320ce5803",
+        "d96658294de",
+        "d9fd0d6dab8",
+        "dad85ad7ced"
+      ]
+    },
+    {
+      "qid": "27281318",
+      "ranked_docs": [
+        "d71d93da9a4",
+        "d44772798f9",
+        "d94205b06be",
+        "dd2ee160436"
+      ],
+      "gold_doc_ids": [
+        "d44772798f9",
+        "d71d93da9a4",
+        "dd2ee160436"
+      ]
+    },
+    {
+      "qid": "12846929",
+      "ranked_docs": [
+        "d8862a3f7d2",
+        "db124de4465",
+        "d69bcea1619",
+        "d2f11558c4f",
+        "x1d80e84efd",
+        "xa94d6b6a84",
+        "d4cb9f31d01",
+        "x5fa7712b6c"
+      ],
+      "gold_doc_ids": [
+        "d69bcea1619",
+        "d8862a3f7d2",
+        "db124de4465"
+      ]
+    },
+    {
+      "qid": "26505821",
+      "ranked_docs": [
+        "d274cdd14a0",
+        "d71613c3ac3",
+        "x4bababf3f6",
+        "xcd78238e73"
+      ],
+      "gold_doc_ids": [
+        "d04a0ccb875",
+        "d0f22dacab3",
+        "d22d38d4296",
+        "d274cdd14a0",
+        "d61a2f5309e",
+        "d6de843a269",
+        "d71613c3ac3",
+        "dbda643ac62"
+      ]
+    },
+    {
+      "qid": "25156467",
+      "ranked_docs": [
+        "d441a617c12",
+        "d02bdd28160",
+        "d99856dea1b",
+        "xf2931724c8",
+        "x1e0ec12555"
+      ],
+      "gold_doc_ids": [
+        "d02bdd28160",
+        "d441a617c12",
+        "d99856dea1b"
+      ]
+    },
+    {
+      "qid": "22023714",
+      "ranked_docs": [
+        "d10ff8e6534",
+        "d3a18f1df89",
+        "d3f72996235",
+        "d5a6c2f52a3",
+        "xea6d76d927",
+        "xbcc160f9b0",
+        "x306ff9f777"
+      ],
+      "gold_doc_ids": [
+        "d10ff8e6534",
+        "d3a18f1df89",
+        "d3f72996235",
+        "d5a6c2f52a3",
+        "dcc25693350"
+      ]
+    },
+    {
+      "qid": "16046584",
+      "ranked_docs": [
+        "d33d9e483fb",
+        "d5e4257a845",
+        "dc173cf78f8",
+        "d215bb2d488",
+        "x0e9446534a",
+        "dca8057d270",
+        "x0f6581f004",
+        "x03fe023ec9",
+        "xc65d39c903"
+      ],
+      "gold_doc_ids": [
+        "d15b607b4c4",
+        "d1684a0120c",
+        "d215bb2d488",
+        "d33d9e483fb",
+        "d34f9054ad5",
+        "d5e4257a845",
+        "d6bb9f99938",
+        "dc173cf78f8"
+      ]
+    },
+    {
+      "qid": "16155169",
+      "ranked_docs": [
+        "dc53f05723f",
+        "d110dce06ca",
+        "daa8c087f50",
+        "x06be7949ae",
+        "dd1910982e4",
+        "xfa15bfca68",
+        "dcd7ae2202d",
+        "x1f531a4344"
+      ],
+      "gold_doc_ids": [
+        "d110dce06ca",
+        "daa8c087f50",
+        "dc53f05723f"
+      ]
+    },
+    {
+      "qid": "19398929",
+      "ranked_docs": [
+        "d77afe2fa91",
+        "d6796ddc03e",
+        "d559453cc04",
+        "d6112926149",
+        "dd69d65fab0"
+      ],
+      "gold_doc_ids": [
+        "d6796ddc03e",
+        "d77afe2fa91"
+      ]
+    },
+    {
+      "qid": "28143468",
+      "ranked_docs": [
+        "d51e2c220b4",
+        "x34933f38cb",
+        "df00ff345d3",
+        "xd9eacbcca6",
+        "xdec1f7e7a2",
+        "x7ae075f532",
+        "x5fa7712b6c"
+      ],
+      "gold_doc_ids": [
+        "d0ff92cc709",
+        "d51e2c220b4",
+        "d7d1be27ad1"
+      ]
+    },
+    {
+      "qid": "9483814",
+      "ranked_docs": [
+        "d42ec0a0528",
+        "d452fae1ca5",
+        "dc79fca1299",
+        "x45ede9236a"
+      ],
+      "gold_doc_ids": [
+        "d42ec0a0528",
+        "d452fae1ca5",
+        "dc79fca1299"
+      ]
+    },
+    {
+      "qid": "22720085",
+      "ranked_docs": [
+        "d8f4716d3ed",
+        "xa6cfa97803",
+        "d308a409e19",
+        "da7adba792c",
+        "xba1a796bd0"
+      ],
+      "gold_doc_ids": [
+        "d308a409e19",
+        "d8f4716d3ed",
+        "da7adba792c"
+      ]
+    },
+    {
+      "qid": "24748473",
+      "ranked_docs": [
+        "d7f24f00d69",
+        "d4441dd2771",
+        "x3f7dc66471",
+        "db255e6a1ab",
+        "d4809fa2fe5",
+        "xdc415291fb",
+        "xef8b155dad",
+        "x5744c671c2"
+      ],
+      "gold_doc_ids": [
+        "d4441dd2771",
+        "d7f24f00d69",
+        "db255e6a1ab"
+      ]
+    },
+    {
+      "qid": "15588538",
+      "ranked_docs": [
+        "dfe74b6245d",
+        "d97850063ed",
+        "dab786e523b",
+        "dc808abd208",
+        "dc1feaf5a1a",
+        "x50be7ffb17",
+        "d5d5181cf7d",
+        "x90bcea5307"
+      ],
+      "gold_doc_ids": [
+        "d97850063ed",
+        "d9bf521a3c1",
+        "dab786e523b",
+        "dc808abd208",
+        "dfb14864e78",
+        "dfe74b6245d"
+      ]
+    },
+    {
+      "qid": "22211919",
+      "ranked_docs": [
+        "d09d97921af",
+        "da35f9f5c98",
+        "x7df84f3b45",
+        "xa79477a2fd",
+        "x1f8eb0ca60",
+        "xd633a759a0",
+        "x2ba2203038",
+        "x6701352a06",
+        "xeb27588b60"
+      ],
+      "gold_doc_ids": [
+        "d09d97921af",
+        "da35f9f5c98"
+      ]
+    },
+    {
+      "qid": "24433626",
+      "ranked_docs": [
+        "d289ed66523",
+        "d2b4b1ac730",
+        "d2bf37cfb98",
+        "x02df7b6378",
+        "dfe74b6245d"
+      ],
+      "gold_doc_ids": [
+        "d289ed66523",
+        "d2b4b1ac730",
+        "d2bf37cfb98"
+      ]
+    },
+    {
+      "qid": "9542484",
+      "ranked_docs": [
+        "d1633e95e2f",
+        "xea6d76d927",
+        "d9cfe2e8e73"
+      ],
+      "gold_doc_ids": [
+        "d1633e95e2f",
+        "d7fd65daf5f",
+        "d98bce12249",
+        "d9cfe2e8e73"
+      ]
+    },
+    {
+      "qid": "17008699",
+      "ranked_docs": [
+        "d0e6bda0cdb",
+        "d3470518396",
+        "xa652d08423",
+        "db6b2942bb0",
+        "dcf484658e2",
+        "xe54c20c115",
+        "df501389a21",
+        "dbf43d4340f",
+        "xe0bb909ba2"
+      ],
+      "gold_doc_ids": [
+        "d0e6bda0cdb",
+        "d3470518396",
+        "de82ae74dd1"
+      ]
+    },
+    {
+      "qid": "23228527",
+      "ranked_docs": [
+        "dd4193ad457",
+        "d8aa7d54750",
+        "d6727a73080",
+        "x361dde6ab5",
+        "x9ba7760399",
+        "x98a54db632",
+        "x8dc28efeac",
+        "x4b2c36fb2e"
+      ],
+      "gold_doc_ids": [
+        "d646c27473f",
+        "d8aa7d54750",
+        "d8dd1678a6c",
+        "d9166378df1",
+        "dd4193ad457"
+      ]
+    },
+    {
+      "qid": "15489384",
+      "ranked_docs": [
+        "d427ab9c776",
+        "d9d3bdf78ca",
+        "d257a0a69b8",
+        "xfc7417b4d2",
+        "x231867ebac"
+      ],
+      "gold_doc_ids": [
+        "d257a0a69b8",
+        "d427ab9c776",
+        "d9d3bdf78ca"
+      ]
+    },
+    {
+      "qid": "17444776",
+      "ranked_docs": [
+        "d8e57cd0fa9",
+        "d15db523343",
+        "d3d5a01e375",
+        "deff92cb35d",
+        "d3761488b8f",
+        "dd26990c90d",
+        "d0fe059b3c5"
+      ],
+      "gold_doc_ids": [
+        "d15db523343",
+        "d3d5a01e375",
+        "d8e57cd0fa9"
+      ]
+    },
+    {
+      "qid": "8422202",
+      "ranked_docs": [
+        "dcbed0ddf9c",
+        "dee4047d940",
+        "d9b54aa633d",
+        "x140a46d331",
+        "x48f412bf04",
+        "d58989dc83a"
+      ],
+      "gold_doc_ids": [
+        "d9b54aa633d",
+        "dcbed0ddf9c",
+        "dee4047d940"
+      ]
+    },
+    {
+      "qid": "23794696",
+      "ranked_docs": [
+        "d3d7c78f01d",
+        "d7a279814bc",
+        "da311cb49c8",
+        "x19c3c19d19",
+        "d1a7a1bb454",
+        "d93fa908843",
+        "x94e10eb0e2",
+        "daadaea3ec8"
+      ],
+      "gold_doc_ids": [
+        "d3d7c78f01d",
+        "d51efe07f44",
+        "d72cf54ba9d",
+        "d7a279814bc",
+        "d7c95092603",
+        "da311cb49c8"
+      ]
+    },
+    {
+      "qid": "20549895",
+      "ranked_docs": [
+        "d3254d6ff5b",
+        "x58991d2098",
+        "dd435f98757",
+        "d4dd0fbadf3",
+        "xb9a2462b85",
+        "x79f1e7cc92",
+        "d17062f4a65"
+      ],
+      "gold_doc_ids": [
+        "d3254d6ff5b",
+        "daf32f3f161",
+        "dd435f98757"
+      ]
+    },
+    {
+      "qid": "18714572",
+      "ranked_docs": [
+        "de44837411f",
+        "d949b90cf1a",
+        "db84f588542",
+        "d04f6d405e4",
+        "d0ed684b982"
+      ],
+      "gold_doc_ids": [
+        "d04f6d405e4",
+        "d949b90cf1a",
+        "db84f588542",
+        "de44837411f"
+      ]
+    },
+    {
+      "qid": "2224269",
+      "ranked_docs": [
+        "d992bf31f1d",
+        "d471d3a5c42",
+        "d3973c07f7f",
+        "x4d08d2d237",
+        "d17f224ea87",
+        "d4d24ea935e"
+      ],
+      "gold_doc_ids": [
+        "d169fdc3a84",
+        "d3973c07f7f",
+        "d471d3a5c42",
+        "d992bf31f1d",
+        "daa9a05ff2f",
+        "dac8a22da36"
+      ]
+    },
+    {
+      "qid": "8910148",
+      "ranked_docs": [
+        "d6234bd0a67",
+        "d9f178126e0",
+        "xf667f45df9",
+        "xea67e6ed1a",
+        "x0834e3fe5a",
+        "d0884d31166",
+        "xfe3de17def"
+      ],
+      "gold_doc_ids": [
+        "d0884d31166",
+        "d6234bd0a67",
+        "d9f178126e0"
+      ]
+    },
+    {
+      "qid": "23899611",
+      "ranked_docs": [
+        "df5adbe60e3",
+        "dea87deac15",
+        "x9be8cdff36",
+        "x0f6581f004",
+        "xc65d39c903",
+        "x279bd2b8d7"
+      ],
+      "gold_doc_ids": [
+        "dea87deac15",
+        "df5adbe60e3"
+      ]
+    },
+    {
+      "qid": "10548670",
+      "ranked_docs": [
+        "d5b84245255",
+        "d0e919551b5",
+        "d336e0e2639",
+        "x0c1582c006",
+        "x4c546a3631"
+      ],
+      "gold_doc_ids": [
+        "d0e919551b5",
+        "d336e0e2639",
+        "d5b84245255"
+      ]
+    },
+    {
+      "qid": "26907557",
+      "ranked_docs": [
+        "d62250ab5eb",
+        "d0e9d1e374f",
+        "d81691386f4",
+        "x94fe45b667",
+        "d28ec96368c",
+        "d7a279814bc",
+        "xeb7261d4cd",
+        "d1a7a1bb454",
+        "x552158abab",
+        "x0e826d4ec4"
+      ],
+      "gold_doc_ids": [
+        "d0e9d1e374f",
+        "d62250ab5eb",
+        "d81691386f4"
+      ]
+    },
+    {
+      "qid": "20871246",
+      "ranked_docs": [
+        "dc195271579",
+        "d92124383c6",
+        "dc7583473d7",
+        "d3410d07af4",
+        "dd9b9ea4452",
+        "d55abb8cf33",
+        "d755e5954b4",
+        "dcc4640ac30"
+      ],
+      "gold_doc_ids": [
+        "d3410d07af4",
+        "d68926cd9d0",
+        "d92124383c6",
+        "d9a9707be07",
+        "da6b66e7137",
+        "dc195271579",
+        "dc7583473d7"
+      ]
+    },
+    {
+      "qid": "22876568",
+      "ranked_docs": [
+        "d8c8ff3dd8d",
+        "d0a2d6337da",
+        "d91f3cb07f6",
+        "def4fb11c18",
+        "d36ab54e2a1",
+        "da117fa4bf1",
+        "x8a7da520e2",
+        "dbcd46ec24e"
+      ],
+      "gold_doc_ids": [
+        "d0a2d6337da",
+        "d8c8ff3dd8d",
+        "d91f3cb07f6",
+        "dbcd46ec24e"
+      ]
+    },
+    {
+      "qid": "15280782",
+      "ranked_docs": [
+        "da9316eab5a",
+        "d8259d6cdb3",
+        "d33be96a221",
+        "xd786226e66",
+        "x9771b27945"
+      ],
+      "gold_doc_ids": [
+        "d531eafb478",
+        "d772a8ba5e4",
+        "d8259d6cdb3",
+        "d9d0a84dedb",
+        "da9316eab5a"
+      ]
+    },
+    {
+      "qid": "17502203",
+      "ranked_docs": [
+        "d9b642ebe31",
+        "dd3a94c11ea",
+        "d04ddcd7474",
+        "x2c2ad00c87",
+        "x99b5c4dc6a",
+        "d0a2d6337da",
+        "x4083bb1134"
+      ],
+      "gold_doc_ids": [
+        "d04ddcd7474",
+        "d9b642ebe31",
+        "dd3a94c11ea"
+      ]
+    },
+    {
+      "qid": "26370095",
+      "ranked_docs": [
+        "d40ed005ba9",
+        "d08a5bc7b93",
+        "x7710d819b1",
+        "d18a2d9b4b6",
+        "d4fa0ea5d30",
+        "d46d5f05653",
+        "xf1ef84aaf4",
+        "d1004063d40"
+      ],
+      "gold_doc_ids": [
+        "d08a5bc7b93",
+        "d18a2d9b4b6",
+        "d3ab6c1b5c6",
+        "d40ed005ba9",
+        "d4fa0ea5d30",
+        "d4fceb661f1"
+      ]
+    },
+    {
+      "qid": "10354335",
+      "ranked_docs": [
+        "dd51c47cbbc",
+        "d49284b5a2d",
+        "d7ca48f0b3a",
+        "d0892b718e8",
+        "d121491de2a",
+        "d9fd0d6dab8",
+        "x3c9f5d8623"
+      ],
+      "gold_doc_ids": [
+        "d0892b718e8",
+        "d49284b5a2d",
+        "d7ca48f0b3a",
+        "dd51c47cbbc"
+      ]
+    },
+    {
+      "qid": "26452334",
+      "ranked_docs": [
+        "d2332b87e1c",
+        "d7008ab6412",
+        "db00a6e8f97",
+        "d7a458d7f4d",
+        "d67e73443b4",
+        "x6882f2254d",
+        "xc485e3b3ce",
+        "d83736b5182"
+      ],
+      "gold_doc_ids": [
+        "d2332b87e1c",
+        "d7008ab6412",
+        "da637310903",
+        "db00a6e8f97",
+        "dd99d4991d7"
+      ]
+    },
+    {
+      "qid": "15065192",
+      "ranked_docs": [
+        "dbf875fe622",
+        "da7c47d5ad2",
+        "d31b3b9b07b",
+        "d0a82fd60a8",
+        "d817a97d4cb",
+        "db84f588542",
+        "xc485e3b3ce",
+        "db0323a0a56"
+      ],
+      "gold_doc_ids": [
+        "d68cb07d1f2",
+        "da7c47d5ad2",
+        "dbf875fe622"
+      ]
+    },
+    {
+      "qid": "25488308",
+      "ranked_docs": [
+        "d28ec96368c",
+        "d1a7a1bb454",
+        "db5a295e2ba",
+        "db8292da6cc",
+        "d97d899700a",
+        "d3d7c78f01d",
+        "d7a279814bc"
+      ],
+      "gold_doc_ids": [
+        "d1a7a1bb454",
+        "d28ec96368c",
+        "db5a295e2ba"
+      ]
+    },
+    {
+      "qid": "22449464",
+      "ranked_docs": [
+        "d2509014fe4",
+        "dd5a6ba61a6",
+        "df73900b26a",
+        "d4d24ea935e",
+        "d0a1285fb2a",
+        "x4d08d2d237",
+        "d95a08f452c",
+        "xbba6bc8098"
+      ],
+      "gold_doc_ids": [
+        "d2509014fe4",
+        "db630c1afd7",
+        "dd5a6ba61a6"
+      ]
+    },
+    {
+      "qid": "26222664",
+      "ranked_docs": [
+        "d3ceac8c5a6",
+        "d609d457424",
+        "dc177fe8eaf",
+        "dfb43c7583b",
+        "db989b861f7",
+        "d1e73b19bf1",
+        "x2fe9fdf8d8",
+        "x489e8e431e"
+      ],
+      "gold_doc_ids": [
+        "d3ceac8c5a6",
+        "d609d457424",
+        "d8ef2397207",
+        "db989b861f7",
+        "dc177fe8eaf"
+      ]
+    },
+    {
+      "qid": "22617083",
+      "ranked_docs": [
+        "d46a9524fc3",
+        "dd45ec96886",
+        "da7ab40c845",
+        "x3bb2b6b581"
+      ],
+      "gold_doc_ids": [
+        "d46a9524fc3",
+        "da7ab40c845",
+        "dd45ec96886"
+      ]
+    },
+    {
+      "qid": "9767546",
+      "ranked_docs": [
+        "d2c65e5eccd",
+        "df05f5289e1",
+        "d3d0f106736",
+        "xc378ae909f"
+      ],
+      "gold_doc_ids": [
+        "d2c65e5eccd",
+        "d3d0f106736",
+        "df05f5289e1"
+      ]
+    },
+    {
+      "qid": "21214884",
+      "ranked_docs": [
+        "df8ff849688",
+        "de42369fe38",
+        "df80ae9277e",
+        "xa40200b0d2",
+        "d679e31785c",
+        "de44837411f",
+        "x758f47e9ac",
+        "dab2b239fbc",
+        "db84f588542"
+      ],
+      "gold_doc_ids": [
+        "de42369fe38",
+        "df8ff849688"
+      ]
+    },
+    {
+      "qid": "23321509",
+      "ranked_docs": [
+        "dbfcf1a1993",
+        "x0f6581f004",
+        "xc485e3b3ce",
+        "xd6f2e83538",
+        "dd3c2db2f10",
+        "df76884a946"
+      ],
+      "gold_doc_ids": [
+        "dbfcf1a1993",
+        "dd3c2db2f10",
+        "df5a01c0844"
+      ]
+    },
+    {
+      "qid": "16827975",
+      "ranked_docs": [
+        "df53b035e76",
+        "d8c84cdf37f",
+        "df76884a946",
+        "da667a738e9",
+        "x5e5cf20ea3",
+        "d4cb9f31d01",
+        "x92ac9817d8",
+        "xdcde600bba"
+      ],
+      "gold_doc_ids": [
+        "d8c84cdf37f",
+        "db778994119",
+        "df53b035e76"
+      ]
+    },
+    {
+      "qid": "18179827",
+      "ranked_docs": [
+        "d3e8a8e31be",
+        "d62a3d41275",
+        "d409f4f0117",
+        "x14039095e1",
+        "d16c9d5f365",
+        "x847ae9e6f8",
+        "x1e0ec12555"
+      ],
+      "gold_doc_ids": [
+        "d16c9d5f365",
+        "d3e8a8e31be",
+        "d409f4f0117",
+        "d62a3d41275",
+        "d8eb10ca129",
+        "dd770054ba3"
+      ]
+    },
+    {
+      "qid": "14872327",
+      "ranked_docs": [
+        "dfe6be147b8",
+        "d7dedc2347a",
+        "d5a33c8cf07",
+        "da7ab40c845",
+        "dab786e523b",
+        "x04b55b5c19",
+        "x6ebc6a162f",
+        "xacbb2f49a9"
+      ],
+      "gold_doc_ids": [
+        "d5a33c8cf07",
+        "d7dedc2347a",
+        "dfe6be147b8"
+      ]
+    },
+    {
+      "qid": "24809662",
+      "ranked_docs": [
+        "de3b75b6d76",
+        "x94cb85baa6",
+        "d9464e4f101",
+        "d3b68a4110f",
+        "x3c1ac17008"
+      ],
+      "gold_doc_ids": [
+        "d3b68a4110f",
+        "d9464e4f101",
+        "de3b75b6d76"
+      ]
+    },
+    {
+      "qid": "26485091",
+      "ranked_docs": [
+        "d09cf0a58d1",
+        "d37758cbf59",
+        "x77c25cbc66",
+        "xe843965ce1",
+        "x542cfe6f35",
+        "x3f396f6289"
+      ],
+      "gold_doc_ids": [
+        "d09cf0a58d1",
+        "d37758cbf59",
+        "ddfcff82c03",
+        "de0bc664b02"
+      ]
+    },
+    {
+      "qid": "12805495",
+      "ranked_docs": [
+        "d4a4a4b04c2",
+        "x9425035ef9",
+        "dae89f2b705",
+        "x2361a481f3",
+        "d6a68a4e687",
+        "dbab5c369d9"
+      ],
+      "gold_doc_ids": [
+        "d4a4a4b04c2",
+        "db8c8494197",
+        "dbab5c369d9"
+      ]
+    },
+    {
+      "qid": "19925761",
+      "ranked_docs": [
+        "deff92cb35d",
+        "d0fe059b3c5",
+        "d3d5a01e375",
+        "d15db523343",
+        "d3761488b8f",
+        "d8e57cd0fa9",
+        "da6ec5afd37"
+      ],
+      "gold_doc_ids": [
+        "d0fe059b3c5",
+        "d3761488b8f",
+        "deff92cb35d"
+      ]
+    },
+    {
+      "qid": "11458136",
+      "ranked_docs": [
+        "d3574024733",
+        "d79ce23f522",
+        "d4b105ce6c8",
+        "dcc58f826d5",
+        "x123c5a9396",
+        "d1423b7a3b5",
+        "xa652d08423",
+        "d289ed66523",
+        "df768694986"
+      ],
+      "gold_doc_ids": [
+        "d200a4c6c9c",
+        "d3574024733",
+        "d4b105ce6c8",
+        "d79ce23f522",
+        "d79f8940242",
+        "dcc58f826d5"
+      ]
+    },
+    {
+      "qid": "20382292",
+      "ranked_docs": [
+        "dfb8eec9a68",
+        "d2e44eddc04",
+        "d54acbfc879",
+        "x90bcea5307",
+        "xd9eacbcca6"
+      ],
+      "gold_doc_ids": [
+        "d2e44eddc04",
+        "d54acbfc879",
+        "d71f2aec9c0",
+        "da75f60077a",
+        "db598a40ba2",
+        "df3a561a666",
+        "dfb8eec9a68"
+      ]
+    },
+    {
+      "qid": "22236315",
+      "ranked_docs": [
+        "d0b20138c2e",
+        "d7b442568bd",
+        "d98b0d0a33a",
+        "dab33ea7c75",
+        "deabe554308",
+        "dd2b3d07f05"
+      ],
+      "gold_doc_ids": [
+        "d0b20138c2e",
+        "d7b442568bd",
+        "d98b0d0a33a"
+      ]
+    },
+    {
+      "qid": "17051586",
+      "ranked_docs": [
+        "d47f2ba4fb6",
+        "dd3edd96ce0",
+        "xe67c5494ae",
+        "d34231da700",
+        "xd8cb12b441",
+        "d4331b936ee",
+        "d3a8cee2a5c"
+      ],
+      "gold_doc_ids": [
+        "d34231da700",
+        "d47f2ba4fb6",
+        "dd3edd96ce0"
+      ]
+    },
+    {
+      "qid": "25007420",
+      "ranked_docs": [
+        "d0f2091736e",
+        "dbc7fec4247",
+        "d9816bd378b",
+        "x1d80e84efd",
+        "x50be7ffb17",
+        "x3ae16f8514",
+        "d46a9524fc3",
+        "da7ab40c845"
+      ],
+      "gold_doc_ids": [
+        "d0f2091736e",
+        "d9816bd378b",
+        "dbc7fec4247"
+      ]
+    },
+    {
+      "qid": "26556589",
+      "ranked_docs": [
+        "d4593467475",
+        "d0e72dd1780",
+        "da84741987f",
+        "x481a654a8e",
+        "xc651206339",
+        "x7f42e7987b"
+      ],
+      "gold_doc_ids": [
+        "d0e72dd1780",
+        "d4593467475",
+        "da84741987f"
+      ]
+    },
+    {
+      "qid": "12612531",
+      "ranked_docs": [
+        "d60f76dc4c8",
+        "d4b637530fe",
+        "de9580c06a6",
+        "daa989a4320",
+        "dbabe7e2c4e",
+        "xfa15bfca68",
+        "xef8b155dad"
+      ],
+      "gold_doc_ids": [
+        "d601724561c",
+        "d60f76dc4c8",
+        "daa989a4320"
+      ]
+    },
+    {
+      "qid": "26194560",
+      "ranked_docs": [
+        "d9bf7bd5e31",
+        "dcc4640ac30",
+        "d96038e9278",
+        "d55abb8cf33",
+        "dee759cab21",
+        "dd9b9ea4452",
+        "xbe5f00fcb7",
+        "x4bababf3f6"
+      ],
+      "gold_doc_ids": [
+        "d96038e9278",
+        "d9bf7bd5e31",
+        "dcc4640ac30",
+        "dee759cab21"
+      ]
+    },
+    {
+      "qid": "11079675",
+      "ranked_docs": [
+        "d3b0181f786",
+        "d01ec5f0e16",
+        "d02bdd28160",
+        "d73396090b5",
+        "dcc4640ac30",
+        "d99856dea1b",
+        "x19af9e3ba1",
+        "d441a617c12",
+        "x39658901c9"
+      ],
+      "gold_doc_ids": [
+        "d01ec5f0e16",
+        "d0bb0c388a3",
+        "d3b0181f786",
+        "d73396090b5"
+      ]
+    },
+    {
+      "qid": "21459725",
+      "ranked_docs": [
+        "d3b9574d530",
+        "d6112926149",
+        "d559453cc04",
+        "d77afe2fa91",
+        "d0602a3c835"
+      ],
+      "gold_doc_ids": [
+        "d3b9574d530",
+        "d559453cc04",
+        "d6112926149"
+      ]
+    },
+    {
+      "qid": "21172844",
+      "ranked_docs": [
+        "d6ea64752ee",
+        "da3a1a888bc",
+        "de19d8c0bd5",
+        "xff23624c55",
+        "x16a57d48fb",
+        "dd72d0852ad",
+        "x3e427d5d7d"
+      ],
+      "gold_doc_ids": [
+        "d6ea64752ee",
+        "da3a1a888bc",
+        "de19d8c0bd5"
+      ]
+    },
+    {
+      "qid": "24946973",
+      "ranked_docs": [
+        "db0323a0a56",
+        "d31b3b9b07b",
+        "d5a0adfa15a",
+        "dbe4d80773d",
+        "de5ec3b3359",
+        "df6aec58912",
+        "d7e4091645b",
+        "xc485e3b3ce",
+        "x6a3b887d21"
+      ],
+      "gold_doc_ids": [
+        "d0871e93f73",
+        "d31b3b9b07b",
+        "db0323a0a56"
+      ]
+    },
+    {
+      "qid": "17335331",
+      "ranked_docs": [
+        "d9412511375",
+        "d647199b664",
+        "d82e1a0e2b5",
+        "d0135e421fb",
+        "xfc8eeeb9e8",
+        "x14214c8e87"
+      ],
+      "gold_doc_ids": [
+        "d0135e421fb",
+        "d647199b664",
+        "d9412511375"
+      ]
+    },
+    {
+      "qid": "27581329",
+      "ranked_docs": [
+        "d3c33975ef3",
+        "dd779b91ac6",
+        "x1ec0afb8f8",
+        "xa6677ebcb8",
+        "dbff0dc5c45",
+        "x3f7dc66471",
+        "x7c91cf4a6c"
+      ],
+      "gold_doc_ids": [
+        "d3c33975ef3",
+        "dbff0dc5c45",
+        "dd779b91ac6"
+      ]
+    },
+    {
+      "qid": "11867487",
+      "ranked_docs": [
+        "d990d945848",
+        "d8912f30841",
+        "de314cea211",
+        "x9dfe207eeb",
+        "xc2b878205f",
+        "x4e4acffa3d",
+        "xff77da8da5",
+        "x080de9ad67"
+      ],
+      "gold_doc_ids": [
+        "d8912f30841",
+        "d990d945848",
+        "de314cea211"
+      ]
+    },
+    {
+      "qid": "12765819",
+      "ranked_docs": [
+        "d990e43db34",
+        "db6ab3d0f3d",
+        "ddfc4930ec7",
+        "x061a9d9ec7",
+        "d47484873ae",
+        "xb6eb4f8e7a",
+        "d71a6759329"
+      ],
+      "gold_doc_ids": [
+        "d990e43db34",
+        "db6ab3d0f3d"
+      ]
+    },
+    {
+      "qid": "24507422",
+      "ranked_docs": [
+        "d4c1e096039",
+        "d6560199271",
+        "x7825a89ef7",
+        "xc920878295",
+        "x672987730f"
+      ],
+      "gold_doc_ids": [
+        "d4a5c2829f3",
+        "d4c1e096039",
+        "d6560199271"
+      ]
+    },
+    {
+      "qid": "9854965",
+      "ranked_docs": [
+        "dd72d0852ad",
+        "da3a1a888bc",
+        "d63d6ba3892",
+        "d3c6f5f6bb3",
+        "d6ea64752ee",
+        "x16a57d48fb",
+        "x40f119bc8c",
+        "xff23624c55"
+      ],
+      "gold_doc_ids": [
+        "d3c6f5f6bb3",
+        "d63d6ba3892",
+        "dd72d0852ad"
+      ]
+    },
+    {
+      "qid": "21756515",
+      "ranked_docs": [
+        "d70fa47db22",
+        "d58bec03c66",
+        "xbc20d66e91",
+        "dbf5f8fbd7d",
+        "de05b807575",
+        "d12aced386a",
+        "x79f1e7cc92"
+      ],
+      "gold_doc_ids": [
+        "d58bec03c66",
+        "d70fa47db22",
+        "d914266a51e",
+        "dbf5f8fbd7d"
+      ]
+    },
+    {
+      "qid": "19131405",
+      "ranked_docs": [
+        "d83736b5182",
+        "d7a458d7f4d",
+        "d6ba9af7b74",
+        "d7008ab6412",
+        "db00a6e8f97",
+        "d67e73443b4"
+      ],
+      "gold_doc_ids": [
+        "d6ba9af7b74",
+        "d7a458d7f4d",
+        "d83736b5182"
+      ]
+    },
+    {
+      "qid": "18568290",
+      "ranked_docs": [
+        "dc9da6d8b89",
+        "d34facc729d",
+        "df6560d6248",
+        "xc378ae909f",
+        "x7f42e7987b"
+      ],
+      "gold_doc_ids": [
+        "d34facc729d",
+        "dc9da6d8b89",
+        "df6560d6248"
+      ]
+    },
+    {
+      "qid": "18667100",
+      "ranked_docs": [
+        "d525cbd3c4c",
+        "de665aecad5",
+        "df01f6b5f17",
+        "xf01b08fd51",
+        "d49bc90d232",
+        "x55512d7683"
+      ],
+      "gold_doc_ids": [
+        "d525cbd3c4c",
+        "de665aecad5",
+        "df01f6b5f17"
+      ]
+    },
+    {
+      "qid": "9191526",
+      "ranked_docs": [
+        "d72abfcf5a2",
+        "d3a0fc24ef3",
+        "d402c6194a9",
+        "d2954da0159",
+        "dbba2f96674",
+        "da7c47d5ad2",
+        "x201b677eb2",
+        "d4b873b0e6d",
+        "xeeccf214ea"
+      ],
+      "gold_doc_ids": [
+        "d72abfcf5a2",
+        "d9cde1781d6",
+        "dd07f9f5916"
+      ]
+    },
+    {
+      "qid": "10605400",
+      "ranked_docs": [
+        "d941e6dcf34",
+        "df73900b26a",
+        "x10f75a009d",
+        "x94e10eb0e2",
+        "d59f4a30b94",
+        "x832cb9a225",
+        "xc195ea6ca2",
+        "d18a2d9b4b6",
+        "x3f7dc66471"
+      ],
+      "gold_doc_ids": [
+        "d941e6dcf34",
+        "df73900b26a"
+      ]
+    },
+    {
+      "qid": "17601244",
+      "ranked_docs": [
+        "d07055e8494",
+        "d49bc90d232",
+        "da1b50adcd6",
+        "x7df84f3b45",
+        "x86bcce7867"
+      ],
+      "gold_doc_ids": [
+        "d07055e8494",
+        "d49bc90d232"
+      ]
+    },
+    {
+      "qid": "20608141",
+      "ranked_docs": [
+        "db1b2ee686c",
+        "d2ef6ad691a",
+        "df66d67a435",
+        "d3f246e2886",
+        "d9947a4b02c",
+        "x2eb561c81d",
+        "d529ff85f0a",
+        "d0a38746b0e",
+        "d54fa7af807"
+      ],
+      "gold_doc_ids": [
+        "d2ef6ad691a",
+        "d9947a4b02c",
+        "db1b2ee686c"
+      ]
+    },
+    {
+      "qid": "25986020",
+      "ranked_docs": [
+        "de6b131751c",
+        "dd5dbaed300",
+        "de05b807575",
+        "x9551552fb3"
+      ],
+      "gold_doc_ids": [
+        "d0a524d7b6f",
+        "dd5dbaed300",
+        "de6b131751c"
+      ]
+    },
+    {
+      "qid": "15670262",
+      "ranked_docs": [
+        "d2a5dc9b279",
+        "d1b3563c403",
+        "dd9341e53be",
+        "x1592e4f7b7",
+        "x11cbe75e61",
+        "x9ba5c25b9f",
+        "xf0e48c6ef9",
+        "xef8b155dad"
+      ],
+      "gold_doc_ids": [
+        "d1b3563c403",
+        "d2a5dc9b279",
+        "d5a464791ab",
+        "d8c2d4fbd1b",
+        "dbc99b33dc4",
+        "dd9341e53be",
+        "dfc50e3732b"
+      ]
+    },
+    {
+      "qid": "22900881",
+      "ranked_docs": [
+        "d507a0fa968",
+        "xc1eae2e29f",
+        "d69a96781a4",
+        "d81691386f4",
+        "d0e9d1e374f",
+        "xae9302da9e",
+        "x2fe9fdf8d8",
+        "x3c1ac17008"
+      ],
+      "gold_doc_ids": [
+        "d507a0fa968",
+        "d69a96781a4"
+      ]
+    },
+    {
+      "qid": "11413427",
+      "ranked_docs": [
+        "d1e73b19bf1",
+        "dfb43c7583b",
+        "d38c5c161ca",
+        "dc177fe8eaf",
+        "d3ceac8c5a6",
+        "x2fe9fdf8d8",
+        "d1f0df65742"
+      ],
+      "gold_doc_ids": [
+        "d1423c8d7b9",
+        "d1e73b19bf1",
+        "d1f0df65742",
+        "d38c5c161ca",
+        "dfb43c7583b"
+      ]
+    },
+    {
+      "qid": "9602458",
+      "ranked_docs": [
+        "df00ff345d3",
+        "da7ba00b3b2",
+        "x9b66256ec5",
+        "dcdab2d0d7a",
+        "xdec1f7e7a2",
+        "x5df925c166",
+        "xbfb664d56e",
+        "x1d6c98b9bc",
+        "x384d6faccd"
+      ],
+      "gold_doc_ids": [
+        "da7ba00b3b2",
+        "dcdab2d0d7a",
+        "df00ff345d3"
+      ]
+    },
+    {
+      "qid": "24434052",
+      "ranked_docs": [
+        "d64ec0e1a54",
+        "x58991d2098",
+        "x8fa5f53674",
+        "d8aa47c9db1",
+        "x63efbffc8b"
+      ],
+      "gold_doc_ids": [
+        "d220fe587ab",
+        "d64ec0e1a54",
+        "da02c9f8ff1"
+      ]
+    },
+    {
+      "qid": "17598882",
+      "ranked_docs": [
+        "d53d4907d41",
+        "d2954da0159",
+        "d41e4546c72",
+        "xd637f450fe",
+        "dbba2f96674",
+        "d1deda57b35",
+        "d933ca958ef"
+      ],
+      "gold_doc_ids": [
+        "d2954da0159",
+        "d41e4546c72",
+        "d53d4907d41"
+      ]
+    },
+    {
+      "qid": "21190419",
+      "ranked_docs": [
+        "d40aac9dd7a",
+        "d22f86532d3",
+        "x130ed746f3",
+        "d0e72dd1780",
+        "dd9f33dd319"
+      ],
+      "gold_doc_ids": [
+        "d22f86532d3",
+        "d40aac9dd7a",
+        "db28230ba3d"
+      ]
+    },
+    {
+      "qid": "16403186",
+      "ranked_docs": [
+        "de5117453e7",
+        "d82e1a0e2b5",
+        "d2729934c8d",
+        "d9412511375",
+        "xe7a827f52c",
+        "x7a8c4b615c"
+      ],
+      "gold_doc_ids": [
+        "d2729934c8d",
+        "d82e1a0e2b5",
+        "de5117453e7"
+      ]
+    },
+    {
+      "qid": "11888773",
+      "ranked_docs": [
+        "df76884a946",
+        "da667a738e9",
+        "d8c84cdf37f",
+        "d1ce9a9a524",
+        "d2b76e66661",
+        "xf44b33ff84",
+        "da9e5a14f74",
+        "x2b91b816a3",
+        "x552158abab"
+      ],
+      "gold_doc_ids": [
+        "d437fcb944e",
+        "da667a738e9",
+        "df76884a946"
+      ]
+    },
+    {
+      "qid": "25940336",
+      "ranked_docs": [
+        "d12c900ca4a",
+        "d0f585f84e7",
+        "deeb7c6a245",
+        "x7285e33cdd",
+        "dd5a6ba61a6",
+        "d1a25a8ec37"
+      ],
+      "gold_doc_ids": [
+        "d0f585f84e7",
+        "d12c900ca4a",
+        "d1a25a8ec37",
+        "deeb7c6a245"
+      ]
+    },
+    {
+      "qid": "24014276",
+      "ranked_docs": [
+        "db9d7eb3591",
+        "db0712b9b7c",
+        "xa1fbab2eff",
+        "de665aecad5",
+        "x0ef1cd4d3a",
+        "d46a9524fc3",
+        "dbf43d4340f"
+      ],
+      "gold_doc_ids": [
+        "d4d7f582e83",
+        "db0712b9b7c",
+        "db9d7eb3591"
+      ]
+    },
+    {
+      "qid": "18359123",
+      "ranked_docs": [
+        "xa6677ebcb8",
+        "defecc8821e",
+        "x361dde6ab5",
+        "x8f07202306",
+        "x01e3bc2637",
+        "d3c33975ef3",
+        "d77afe2fa91"
+      ],
+      "gold_doc_ids": [
+        "d01f4999895",
+        "d4b873b0e6d",
+        "d6a31281e3a"
+      ]
+    },
+    {
+      "qid": "26113007",
+      "ranked_docs": [
+        "daadaea3ec8",
+        "d5e1505f1cf",
+        "d93fa908843",
+        "d1a7a1bb454",
+        "d28ec96368c",
+        "db5a295e2ba",
+        "d3d7c78f01d"
+      ],
+      "gold_doc_ids": [
+        "d5e1505f1cf",
+        "d93fa908843",
+        "daadaea3ec8"
+      ]
+    },
+    {
+      "qid": "11838307",
+      "ranked_docs": [
+        "d8808e584e0",
+        "d2c247a2999",
+        "dd3b0f0695b",
+        "x9d98a731dd",
+        "dd2ee160436",
+        "db08c1f8f5d",
+        "dcd7ae2202d"
+      ],
+      "gold_doc_ids": [
+        "d2c247a2999",
+        "d8808e584e0",
+        "dd3b0f0695b"
+      ]
+    },
+    {
+      "qid": "18222909",
+      "ranked_docs": [
+        "d35e9f0be3d",
+        "dafe57b993d",
+        "d123474cc8a",
+        "d3650c1da0e",
+        "d7095d423eb",
+        "d0df937ca4b",
+        "x24c8a30c06"
+      ],
+      "gold_doc_ids": [
+        "d123474cc8a",
+        "d35e9f0be3d",
+        "dafe57b993d"
+      ]
+    },
+    {
+      "qid": "24747511",
+      "ranked_docs": [
+        "d4c4d8a7422",
+        "da38ae0ed5a",
+        "x05ba7bcb0a",
+        "x55512d7683",
+        "x7a8c4b615c",
+        "dfdc68b6354",
+        "d685bdc0320",
+        "x561bbb2266",
+        "xbbb7354be4"
+      ],
+      "gold_doc_ids": [
+        "d4c4d8a7422",
+        "d685bdc0320",
+        "d917ebbe0ef",
+        "da38ae0ed5a"
+      ]
+    },
+    {
+      "qid": "12407608",
+      "ranked_docs": [
+        "d8366c98ab7",
+        "d4838883ec2",
+        "da47d7851fb",
+        "d62250ab5eb",
+        "x11da090a89",
+        "x9551552fb3",
+        "xa3d886afb7",
+        "xee14dcc723"
+      ],
+      "gold_doc_ids": [
+        "d241994cfdd",
+        "d4838883ec2",
+        "d8366c98ab7",
+        "da0342a51b3",
+        "da47d7851fb",
+        "df361fab66e"
+      ]
+    },
+    {
+      "qid": "19836806",
+      "ranked_docs": [
+        "dd0dab942a7",
+        "d54fa7af807",
+        "d529ff85f0a",
+        "db1b2ee686c",
+        "x3f7dc66471",
+        "xa6677ebcb8",
+        "xca32f307e3"
+      ],
+      "gold_doc_ids": [
+        "d529ff85f0a",
+        "d54fa7af807",
+        "dd0dab942a7"
+      ]
+    },
+    {
+      "qid": "17076091",
+      "ranked_docs": [
+        "d6785c2a489",
+        "d5fa052e1a5",
+        "deae7c5e366",
+        "d44057ebc88",
+        "d05e4013b48",
+        "x5967d3c830",
+        "d7fe6e7cddd",
+        "xa6677ebcb8",
+        "x389aeceab7"
+      ],
+      "gold_doc_ids": [
+        "d5fa052e1a5",
+        "d6785c2a489",
+        "deae7c5e366"
+      ]
+    },
+    {
+      "qid": "21801416",
+      "ranked_docs": [
+        "de3905891b5",
+        "db0067cda03",
+        "xeb27588b60"
+      ],
+      "gold_doc_ids": [
+        "db0067cda03",
+        "de3905891b5"
+      ]
+    },
+    {
+      "qid": "25819796",
+      "ranked_docs": [
+        "dd6933fc28b",
+        "d27aba67836",
+        "d7688f8f256",
+        "d336e0e2639"
+      ],
+      "gold_doc_ids": [
+        "d27aba67836",
+        "d7688f8f256",
+        "dd6933fc28b"
+      ]
+    },
+    {
+      "qid": "18496363",
+      "ranked_docs": [
+        "d44a8f64467",
+        "de54b6afce3",
+        "x361dde6ab5",
+        "x68bf10c58b",
+        "x3f7dc66471",
+        "dc7583473d7"
+      ],
+      "gold_doc_ids": [
+        "d44a8f64467",
+        "d5416291c43",
+        "d9a9707be07",
+        "d9be93a1a2a",
+        "de309afe885",
+        "de54b6afce3"
+      ]
+    },
+    {
+      "qid": "14551704",
+      "ranked_docs": [
+        "df7290ac64b",
+        "dbf43d4340f",
+        "db778994119",
+        "x3c9f5d8623",
+        "xfc88c0c9e1",
+        "xe7fd449d89",
+        "d0892b718e8",
+        "dad85ad7ced"
+      ],
+      "gold_doc_ids": [
+        "d896c40fb0a",
+        "dbf43d4340f",
+        "df7290ac64b"
+      ]
+    },
+    {
+      "qid": "23234860",
+      "ranked_docs": [
+        "d933ca958ef",
+        "dbba2f96674",
+        "d7b442568bd",
+        "d0871e93f73",
+        "d2954da0159",
+        "d98b0d0a33a",
+        "d0b20138c2e",
+        "d3a0fc24ef3"
+      ],
+      "gold_doc_ids": [
+        "d1ade7f5d78",
+        "d933ca958ef",
+        "dbba2f96674"
+      ]
+    },
+    {
+      "qid": "22532370",
+      "ranked_docs": [
+        "d10abc7f00b",
+        "d5f3c2f8ae0",
+        "d613c901c4e",
+        "x7f42e7987b",
+        "dcb63711ccb",
+        "x24f2748ba5",
+        "da9ec0cd85c",
+        "db6d336dfbd"
+      ],
+      "gold_doc_ids": [
+        "d10abc7f00b",
+        "d5f3c2f8ae0",
+        "d613c901c4e"
+      ]
+    },
+    {
+      "qid": "22656647",
+      "ranked_docs": [
+        "d0dd93107b1",
+        "d04ee7f5a9e",
+        "ddcb8365f5a",
+        "x3ae16f8514",
+        "x05ba7bcb0a",
+        "x153cfbb368",
+        "x5b4e5ebf50",
+        "xff77da8da5"
+      ],
+      "gold_doc_ids": [
+        "d04ee7f5a9e",
+        "d0dd93107b1",
+        "ddcb8365f5a"
+      ]
+    },
+    {
+      "qid": "22683044",
+      "ranked_docs": [
+        "d0af9341bf2",
+        "dec1f8fb29f",
+        "d0c18795d43",
+        "x8fa5f53674"
+      ],
+      "gold_doc_ids": [
+        "d0af9341bf2",
+        "d0c18795d43",
+        "dec1f8fb29f"
+      ]
+    },
+    {
+      "qid": "11566686",
+      "ranked_docs": [
+        "d9ea677b824",
+        "d108e94ef48",
+        "dfb7c205435",
+        "d4b637530fe",
+        "x4083bb1134",
+        "x2c2ad00c87",
+        "xa79477a2fd"
+      ],
+      "gold_doc_ids": [
+        "d108e94ef48",
+        "d9ea677b824",
+        "dfb7c205435"
+      ]
+    },
+    {
+      "qid": "15502995",
+      "ranked_docs": [
+        "d1f88f40764",
+        "da06252d58a",
+        "d95a08f452c",
+        "x2b2cf06a26",
+        "x14214c8e87"
+      ],
+      "gold_doc_ids": [
+        "d1f88f40764",
+        "d95a08f452c",
+        "da06252d58a"
+      ]
+    },
+    {
+      "qid": "24019262",
+      "ranked_docs": [
+        "d6d4cc3122f",
+        "d1b13676747",
+        "d039374f236",
+        "x04b55b5c19",
+        "xf94fd18007"
+      ],
+      "gold_doc_ids": [
+        "d039374f236",
+        "d1b13676747",
+        "d6d4cc3122f"
+      ]
+    },
+    {
+      "qid": "22867778",
+      "ranked_docs": [
+        "db94805671d",
+        "d3073e5aa36",
+        "df768694986",
+        "xb2f7f5d2b3",
+        "d4fceb661f1",
+        "d3470518396",
+        "x911dd37dc9",
+        "d79a46b78d8"
+      ],
+      "gold_doc_ids": [
+        "d3073e5aa36",
+        "d79a46b78d8",
+        "db94805671d"
+      ]
+    },
+    {
+      "qid": "23348330",
+      "ranked_docs": [
+        "d020a427e33",
+        "dea7b687795",
+        "x79931ca5f9",
+        "xde4f94ebb6",
+        "x9e20821d0a",
+        "d0f566d26e8",
+        "dc9fd61afbf"
+      ],
+      "gold_doc_ids": [
+        "d020a427e33",
+        "dc9fd61afbf",
+        "dea7b687795"
+      ]
+    },
+    {
+      "qid": "21658267",
+      "ranked_docs": [
+        "d9eb335ee51",
+        "d2efe37ec82",
+        "xea6d76d927",
+        "de5db305563",
+        "x4771f3edd6",
+        "xdb002c4dd0"
+      ],
+      "gold_doc_ids": [
+        "d2efe37ec82",
+        "d9eb335ee51",
+        "de5db305563"
+      ]
+    },
+    {
+      "qid": "28177278",
+      "ranked_docs": [
+        "d029f4443e7",
+        "d54580aa243",
+        "xe41b3dd44d",
+        "xc7fd1c7e89",
+        "x1c02223438",
+        "x52a1a99a40"
+      ],
+      "gold_doc_ids": [
+        "d029f4443e7",
+        "d54580aa243"
+      ]
+    },
+    {
+      "qid": "18403944",
+      "ranked_docs": [
+        "da117fa4bf1",
+        "d36ab54e2a1",
+        "def4fb11c18",
+        "d0a2d6337da",
+        "x04b55b5c19",
+        "x9433684da9",
+        "x0fddeafdac",
+        "xa649106a5b"
+      ],
+      "gold_doc_ids": [
+        "d36ab54e2a1",
+        "da117fa4bf1",
+        "def4fb11c18"
+      ]
+    },
+    {
+      "qid": "20363841",
+      "ranked_docs": [
+        "d4b2b50cccf",
+        "d450b0a3bc8",
+        "d15732d78d8",
+        "x8ad11db0d7",
+        "xce9213ed9a",
+        "xc8b5bc3a95"
+      ],
+      "gold_doc_ids": [
+        "d15732d78d8",
+        "d450b0a3bc8",
+        "d4b2b50cccf"
+      ]
+    },
+    {
+      "qid": "19664156",
+      "ranked_docs": [
+        "de29756b39e",
+        "dc0c4c33617",
+        "da472938423",
+        "x2981293588",
+        "d4d1bf24fa5",
+        "d0df937ca4b",
+        "xbbb7354be4"
+      ],
+      "gold_doc_ids": [
+        "d1b6fb5fa94",
+        "da472938423",
+        "de29756b39e"
+      ]
+    },
+    {
+      "qid": "23356465",
+      "ranked_docs": [
+        "x011cb3033f",
+        "d647199b664",
+        "xff77da8da5",
+        "da96b7f4ca0",
+        "x0e9446534a",
+        "x91afaf7a06",
+        "xb2f7f5d2b3",
+        "xdda739e1d3",
+        "x536c3b3680"
+      ],
+      "gold_doc_ids": [
+        "d03ccfaa20a",
+        "da96b7f4ca0",
+        "de443226b77"
+      ]
+    },
+    {
+      "qid": "22972546",
+      "ranked_docs": [
+        "d4e94d20d4c",
+        "da8a456ed3e",
+        "xe0bb909ba2",
+        "d3fa2c224bc",
+        "de12001c703",
+        "d750a9bcdce",
+        "x153cfbb368",
+        "df73900b26a",
+        "x4d08d2d237"
+      ],
+      "gold_doc_ids": [
+        "d4e94d20d4c",
+        "d835d5e6378",
+        "d9bd79851d3",
+        "da8a456ed3e"
+      ]
+    },
+    {
+      "qid": "21850494",
+      "ranked_docs": [
+        "d75af60211c",
+        "d7e15dbcf72",
+        "dfeeff5b9b6",
+        "d34facc729d",
+        "xc06fdc9dec",
+        "d1a9f35d123",
+        "x0834e3fe5a"
+      ],
+      "gold_doc_ids": [
+        "d75af60211c",
+        "d7e15dbcf72",
+        "dfeeff5b9b6"
+      ]
+    },
+    {
+      "qid": "26778755",
+      "ranked_docs": [
+        "d62ccb3ea16",
+        "d5ef65f9ffa",
+        "df6aec58912",
+        "d31b3b9b07b",
+        "db0323a0a56",
+        "db84f588542"
+      ],
+      "gold_doc_ids": [
+        "d5ef65f9ffa",
+        "d62ccb3ea16",
+        "df6aec58912"
+      ]
+    },
+    {
+      "qid": "20187289",
+      "ranked_docs": [
+        "d491d5a6389",
+        "dde77fdf94c",
+        "de2de3ae19b",
+        "d0504fdbe0a",
+        "xe8585d68c4",
+        "xbba6bc8098",
+        "x2981293588",
+        "x61d3408b49",
+        "dcbed0ddf9c",
+        "d4ac3d1a4ab"
+      ],
+      "gold_doc_ids": [
+        "d0504fdbe0a",
+        "d491d5a6389",
+        "dde77fdf94c"
+      ]
+    },
+    {
+      "qid": "27615402",
+      "ranked_docs": [
+        "d3943ec4b9f",
+        "db255c30d18",
+        "d32d07a8f12",
+        "dcdb7a75ff5",
+        "x14214c8e87",
+        "xb1b6e10289",
+        "de5117453e7"
+      ],
+      "gold_doc_ids": [
+        "d32d07a8f12",
+        "d3943ec4b9f",
+        "db255c30d18",
+        "dcdb7a75ff5"
+      ]
+    },
+    {
+      "qid": "20297950",
+      "ranked_docs": [
+        "d9d2b1c3ac0",
+        "d4f711d1d7d",
+        "d261de8095e",
+        "xe4ca4dddc8",
+        "x5967d3c830"
+      ],
+      "gold_doc_ids": [
+        "d05e4013b48",
+        "d261de8095e",
+        "d44057ebc88",
+        "d4f711d1d7d",
+        "d9d2b1c3ac0",
+        "dd4e5c93b06"
+      ]
+    },
+    {
+      "qid": "23735520",
+      "ranked_docs": [
+        "d5a2be38c77",
+        "dfdc68b6354",
+        "d037284db9f",
+        "xb779c6e78e",
+        "xbed45a8346",
+        "d8efa40a195",
+        "x665599bfd2"
+      ],
+      "gold_doc_ids": [
+        "d07a3174cfb",
+        "d2be4440b65",
+        "d49b61b149d",
+        "d5a2be38c77",
+        "db2cd653cb5",
+        "df3a561a666",
+        "dfdc68b6354"
+      ]
+    },
+    {
+      "qid": "10759659",
+      "ranked_docs": [
+        "dfcb1a0c98b",
+        "df66d67a435",
+        "d0a38746b0e",
+        "x94cb85baa6",
+        "deff92cb35d",
+        "d0fe059b3c5",
+        "xe7fd449d89",
+        "da472938423",
+        "de6b131751c"
+      ],
+      "gold_doc_ids": [
+        "d0a38746b0e",
+        "df66d67a435",
+        "dfcb1a0c98b"
+      ]
+    },
+    {
+      "qid": "25592625",
+      "ranked_docs": [
+        "d81e2012514",
+        "d9ef5d66b87",
+        "d5f9bdbbe7e",
+        "d728e107f4a",
+        "xdfbaec102b",
+        "dda3a0c9c47"
+      ],
+      "gold_doc_ids": [
+        "d5f9bdbbe7e",
+        "d728e107f4a",
+        "d81e2012514",
+        "d9ef5d66b87",
+        "de16f5c5919"
+      ]
+    },
+    {
+      "qid": "12595848",
+      "ranked_docs": [
+        "da2578e174d",
+        "d4d24ea935e",
+        "x6c2cbbfcc1",
+        "x5af1a1eea6",
+        "x4d08d2d237",
+        "xba1a796bd0",
+        "xb72dc85948",
+        "xfe3de17def"
+      ],
+      "gold_doc_ids": [
+        "d4d24ea935e",
+        "d60b54f5ed4",
+        "da2578e174d"
+      ]
+    },
+    {
+      "qid": "20064872",
+      "ranked_docs": [
+        "dce26d5de2e",
+        "df5265b7cfa",
+        "d6307b137bf",
+        "x682488c1a6",
+        "x11b80536eb",
+        "xd0889d65b5",
+        "db93cb6fcd4",
+        "x15818f7ebe"
+      ],
+      "gold_doc_ids": [
+        "d6307b137bf",
+        "dce26d5de2e",
+        "df5265b7cfa"
+      ]
+    }
+  ]
+}

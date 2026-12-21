@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaultrag"
+version = "0.2.0"
+description = "A measured privacy/utility frontier for a local ChromaDB vault for Yankee AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Ali (team Ai player)" }]
+dependencies = [
+  "chromadb==1.5.9",
+  "fastembed>=0.7",
+  "numpy>=1.26",
+  "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "matplotlib>=3.8"]
+
+[project.scripts]
+vaultrag = "vaultrag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vaultrag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs the real ONNX embedding model"]
+addopts = "-q"

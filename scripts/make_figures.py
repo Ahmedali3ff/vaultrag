@@ -138,7 +138,48 @@ def pipeline() -> None:
     plt.close(fig)
 
 
+def cross_model() -> None:
+    """Two panels: what each embedder buys on retrieval, and what rotation costs an attacker.
+
+    Numbers come from results/cross_model_summary.json, which is written by
+    scripts/summarize_cross_model.py from the per-model baseline and attack runs.
+    """
+    rows = json.loads((ROOT / "results/cross_model_summary.json").read_text())
+    labels = {"bge_small": "BGE Small\n384-dim", "bge_base": "BGE Base\n768-dim",
+              "multilingual": "Multilingual\nMiniLM 384-dim"}
+    names = [labels.get(r["model"], r["model"]) for r in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
+
+    ax = axes[0]
+    vals = [r["r10"] for r in rows]
+    bars = ax.bar(names, vals, color=ACCENT, width=0.55)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.3f}", ha="center", fontsize=9, color=INK)
+    ax.set_ylim(0, 1.0)
+    ax.set_ylabel("Recall@10")
+    ax.set_title("Retrieval, same corpus and chunking", fontsize=10, color=INK)
+
+    ax = axes[1]
+    import numpy as np
+    x = np.arange(len(rows))
+    plain = [r["plain_lin"] for r in rows]
+    rot = [r["rot_lin"] for r in rows]
+    ax.bar(x - 0.19, plain, width=0.36, color=WARN, label="plain vectors")
+    ax.bar(x + 0.19, rot, width=0.36, color=ACCENT, label="rotation protected")
+    for i, (p, q) in enumerate(zip(plain, rot)):
+        ax.text(i - 0.19, p + 0.008, f"{p:.2f}", ha="center", fontsize=8, color=INK)
+        ax.text(i + 0.19, q + 0.008, f"{q:.2f}", ha="center", fontsize=8, color=INK)
+    ax.set_xticks(x); ax.set_xticklabels(names)
+    ax.set_ylim(0, 0.36)
+    ax.set_ylabel("text recovered by inversion (token F1)")
+    ax.set_title("Leakage, same attack on each embedder", fontsize=10, color=INK)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(FIG / "cross_model.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
-    frontier(); alignment(); hnsw(); pipeline()
+    frontier(); alignment(); hnsw(); pipeline(); cross_model()
     print("figures written:", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))
