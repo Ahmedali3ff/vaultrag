@@ -156,7 +156,7 @@ So the claim this project makes is deliberately narrow: **rotation raises the co
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # 110 packages, every one pinned: the environment the numbers came from
 make data      # PubMedQA + 2,500 PubMed abstracts (cached to data/raw)
 make corpus    # chunk + golden set
 make index     # embed + build ChromaDB  (the only slow step)

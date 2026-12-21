@@ -19,11 +19,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: requirements.lock
-      - name: Install from the lock
+          cache-dependency-path: requirements.txt
+      - name: Install from the pinned environment
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --only-binary :all: -r requirements.lock
+          python -m pip install --only-binary :all: -r requirements.txt
           python -m pip install --only-binary :all: --no-deps -e .
       - name: Unit tests
         run: python -m pytest -q -m "not slow"
@@ -39,11 +38,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements.lock
-      - name: Install from the lock
+          cache-dependency-path: requirements.txt
+      - name: Install from the pinned environment
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --only-binary :all: -r requirements.lock
+          python -m pip install --only-binary :all: -r requirements.txt
           python -m pip install --only-binary :all: --no-deps -e .
       - name: Cache the ONNX embedding model
         uses: actions/cache@v4
