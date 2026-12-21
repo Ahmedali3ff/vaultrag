@@ -82,6 +82,6 @@ def run_attacks(model: str = "bge_small", strategy: str = C.DEFAULT_STRATEGY,
                                      "linear_f1": round(f1, 4)})
 
     if out:
-        path = Path(out); path.parent.mkdir(parents=True, exist_ok=True)
+        path = Path(out).expanduser().resolve(); path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(results, indent=2))
     return results

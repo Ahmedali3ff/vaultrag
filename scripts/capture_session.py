@@ -84,19 +84,22 @@ def main() -> None:
     line = json.loads(r.stdout.strip().splitlines()[-1])
     rec("out", "  " + line["result"]["content"][0]["text"].replace("\n", "\n  ")[:300])
 
-    rec("cmd", "unzip -q dist/vaultrag_chroma_bge_small.zip -d /tmp/demo_import")
-    tmp = Path("/tmp/demo_import")
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
-    subprocess.run(["unzip", "-q", "dist/vaultrag_chroma_bge_small.zip", "-d", str(tmp)], cwd=ROOT, check=True)
-    rec("out", "  (no output, as expected)")
-    rec("cmd", "python -c \"import chromadb; c=chromadb.PersistentClient('/tmp/demo_import/vaultrag_chroma');\\n  print(c.list_collections()[0].name, c.get_collection('vault').count())\"")
-    import chromadb
-    from chromadb.config import Settings
-    cli = chromadb.PersistentClient(path="/tmp/demo_import/vaultrag_chroma", settings=Settings(anonymized_telemetry=False))
-    col = cli.get_collection("vault")
-    rec("out", f"  vault {col.count()}")
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="vaultrag_demo_import_"))
+    try:
+        rec("cmd", f"unzip -q dist/vaultrag_chroma_bge_small.zip -d {tmp}")
+        subprocess.run(["unzip", "-q", "dist/vaultrag_chroma_bge_small.zip", "-d", str(tmp)], cwd=ROOT, check=True)
+        rec("out", "  (no output, as expected)")
+        vault_dir = tmp / "vaultrag_chroma"
+        rec("cmd", f"python -c \"import chromadb; c=chromadb.PersistentClient('{vault_dir}');"
+                   "\\n  print(c.list_collections()[0].name, c.get_collection('vault').count())\"")
+        import chromadb
+        from chromadb.config import Settings
+        cli = chromadb.PersistentClient(path=str(vault_dir), settings=Settings(anonymized_telemetry=False))
+        col = cli.get_collection("vault")
+        rec("out", f"  vault {col.count()}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"duration": round(time.time() - t0, 1), "events": events}, indent=2))

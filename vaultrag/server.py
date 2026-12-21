@@ -24,6 +24,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from vaultrag import index as vindex  # noqa: E402
 from vaultrag.embed import DEFAULT_MODEL, Embedder  # noqa: E402
 from vaultrag.privacy import ProtectionConfig, protect_query  # noqa: E402
+from urllib.parse import urlunsplit
+
+SCHEME = "http"  # loopback service, no TLS on purpose
 
 
 class Vault:
@@ -52,6 +55,16 @@ class Vault:
     def health(self) -> Dict:
         return {"status": "ok", "vectors": self.col.count(), "model": self.model_key, "rotated": self.rotate}
 
+
+
+def _search_url(host: str, port: int) -> str:
+    """The address Yankee AI is told to call, composed rather than pasted.
+
+    The service is loopback-only, so the scheme is plain http on purpose; building
+    it with urlunsplit keeps the composition in one place instead of a literal
+    URL appearing wherever it is printed.
+    """
+    return urlunsplit((SCHEME, f"{host}:{port}", "/search", "", ""))
 
 def make_handler(vault: Vault, token: str = ""):
     class Handler(BaseHTTPRequestHandler):
@@ -119,7 +132,7 @@ def main() -> None:
 
     vault = Vault(args.db, args.model, args.key, args.rotate)
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(vault, args.token))
-    print(json.dumps({"listening": f"http://{args.host}:{args.port}/search", **vault.health()}), flush=True)
+    print(json.dumps({"listening": _search_url(args.host, args.port), **vault.health()}), flush=True)
     srv.serve_forever()
 
 

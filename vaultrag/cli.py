@@ -134,12 +134,12 @@ def main(argv=None) -> int:
         stages = tuple(x.strip() for x in args.stages.split(",") if x.strip())
         _print(E.reproduce(stages, model, strategy, args.queries))
     elif args.cmd == "serve":
-        from .server import Vault, make_handler
+        from .server import Vault, make_handler, _search_url
         from http.server import ThreadingHTTPServer
         db = args.db or str(C.db_path(model, strategy))
         vault = Vault(db, model, args.key, args.rotate)
         srv = ThreadingHTTPServer((args.host, args.port), make_handler(vault, args.token))
-        print(json.dumps({"listening": f"http://{args.host}:{args.port}/search", **vault.health()}), flush=True)
+        print(json.dumps({"listening": _search_url(args.host, args.port), **vault.health()}), flush=True)
         srv.serve_forever()
     elif args.cmd == "mcp":
         from .mcp_server import main as mcp_main

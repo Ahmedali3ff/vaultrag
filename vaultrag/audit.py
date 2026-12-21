@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import socket
+import tempfile
 import sys
 import time
 from contextlib import contextmanager
@@ -71,7 +72,8 @@ class EgressAudit:
 def _is_local(detail: str) -> bool:
     if not detail:
         return True
-    for prefix in ("127.", "localhost", "::1", "0.0.0.0", "/tmp", "/var/run", "unix"):
+    tmp = tempfile.gettempdir().rstrip("/") + "/"
+    for prefix in ("127.", "localhost", "::1", "0.0.0.0", tmp, "/var/run", "unix"):
         if detail.startswith(prefix) or f":{prefix}" in detail:
             return True
     return False

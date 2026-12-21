@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tempfile
 import sys
 import time
 import urllib.request
@@ -21,12 +22,13 @@ from . import index as vindex
 from .corpus import build_corpus, load_chunks, load_pubmedqa, load_queries, save_corpus
 from .embed import DEFAULT_MODEL, MODELS, Embedder
 from .metrics import aggregate
+from .paths import user_path
 from .privacy import CONFIGS, protect, protect_query
 
 
 def _write(payload: Dict, out: str | Path | None) -> Dict:
     if out:
-        path = Path(out)
+        path = user_path(out)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2))
     return payload
@@ -161,30 +163,28 @@ def run_frontier(model: str = DEFAULT_MODEL, strategy: str = C.DEFAULT_STRATEGY,
 
     rows = []
     for cfg in CONFIGS:
-        db = Path(f"/tmp/vaultrag_frontier/{cfg.name}")
-        if db.exists():
-            shutil.rmtree(db)
-        col = vindex.create_collection(vindex.client(db), "vault")
-        pv = protect(vecs, cfg, key, seed=0)
-        for i in range(0, len(pv), 512):
-            vindex.add_batch(col, ids[i : i + 512], pv[i : i + 512], [""] * len(pv[i : i + 512]),
-                             [{"doc_id": x} for x in doc_ids[i : i + 512]])
-        pq = protect_query(qv, cfg, key) if cfg.rotate else qv
-        t0 = time.time()
-        res = vindex.query(col, pq, k=k)
-        lat = (time.time() - t0) * 1000 / len(pq)
-        rows_q = []
-        for q, hits in zip(qs, res):
-            seen, docs = set(), []
-            for h in hits:
-                dd = h["metadata"]["doc_id"]
-                if dd not in seen:
-                    seen.add(dd); docs.append(dd)
-            rows_q.append({"qid": q["qid"], "ranked_docs": docs, "gold_doc_ids": q["gold_doc_ids"]})
-        m = aggregate(rows_q, ks=(1, 5, 10))
-        m.update({"config": cfg.name, "latency_ms": round(lat, 2), "model": model})
-        rows.append(m)
-        shutil.rmtree(db, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix=f"vaultrag_frontier_{cfg.name}_") as _tmp:
+            db = Path(_tmp) / "db"
+            col = vindex.create_collection(vindex.client(db), "vault")
+            pv = protect(vecs, cfg, key, seed=0)
+            for i in range(0, len(pv), 512):
+                vindex.add_batch(col, ids[i : i + 512], pv[i : i + 512], [""] * len(pv[i : i + 512]),
+                                 [{"doc_id": x} for x in doc_ids[i : i + 512]])
+            pq = protect_query(qv, cfg, key) if cfg.rotate else qv
+            t0 = time.time()
+            res = vindex.query(col, pq, k=k)
+            lat = (time.time() - t0) * 1000 / len(pq)
+            rows_q = []
+            for q, hits in zip(qs, res):
+                seen, docs = set(), []
+                for h in hits:
+                    dd = h["metadata"]["doc_id"]
+                    if dd not in seen:
+                        seen.add(dd); docs.append(dd)
+                rows_q.append({"qid": q["qid"], "ranked_docs": docs, "gold_doc_ids": q["gold_doc_ids"]})
+            m = aggregate(rows_q, ks=(1, 5, 10))
+            m.update({"config": cfg.name, "latency_ms": round(lat, 2), "model": model})
+            rows.append(m)
     return _write({"n_queries": len(qs), "n_vectors": len(vecs), "model": model, "rows": rows}, out)
 
 
@@ -203,27 +203,25 @@ def sweep_hnsw(model: str = DEFAULT_MODEL, strategy: str = C.DEFAULT_STRATEGY,
     rows = []
     for m in (8, 16, 32):
         for efc in (100, 200):
-            db = Path(f"/tmp/vaultrag_sweep/m{m}_efc{efc}")
-            if db.exists():
-                shutil.rmtree(db)
-            col = vindex.create_collection(vindex.client(db), "vault",
-                                           {"max_neighbors": m, "ef_construction": efc})
-            t0 = time.time()
-            for i in range(0, len(vecs), 512):
-                vindex.add_batch(col, ids[i : i + 512], vecs[i : i + 512],
-                                 [""] * len(vecs[i : i + 512]), [{"doc_id": "x"}] * len(vecs[i : i + 512]))
-            build_s = time.time() - t0
-            for efs in (10, 50, 100, 200):
-                t1 = time.time()
-                res = vindex.query(col, qv, k=k, ef_search=efs)
-                lat = (time.time() - t1) * 1000 / len(qv)
-                id2i = {x: i for i, x in enumerate(ids)}
-                rec = [len({id2i[h["id"]] for h in hits} & set(g.tolist())) / k for hits, g in zip(res, exact)]
-                rows.append({"M": m, "ef_construction": efc, "ef_search": efs,
-                             "build_seconds": round(build_s, 1),
-                             "db_mb": round(vindex.db_size_bytes(db) / 1e6, 1),
-                             "latency_ms": round(lat, 2), "recall_at_10": round(float(np.mean(rec)), 4)})
-            shutil.rmtree(db, ignore_errors=True)
+            with tempfile.TemporaryDirectory(prefix=f"vaultrag_sweep_m{m}_efc{efc}_") as _tmp:
+                db = Path(_tmp) / "db"
+                col = vindex.create_collection(vindex.client(db), "vault",
+                                               {"max_neighbors": m, "ef_construction": efc})
+                t0 = time.time()
+                for i in range(0, len(vecs), 512):
+                    vindex.add_batch(col, ids[i : i + 512], vecs[i : i + 512],
+                                     [""] * len(vecs[i : i + 512]), [{"doc_id": "x"}] * len(vecs[i : i + 512]))
+                build_s = time.time() - t0
+                for efs in (10, 50, 100, 200):
+                    t1 = time.time()
+                    res = vindex.query(col, qv, k=k, ef_search=efs)
+                    lat = (time.time() - t1) * 1000 / len(qv)
+                    id2i = {x: i for i, x in enumerate(ids)}
+                    rec = [len({id2i[h["id"]] for h in hits} & set(g.tolist())) / k for hits, g in zip(res, exact)]
+                    rows.append({"M": m, "ef_construction": efc, "ef_search": efs,
+                                 "build_seconds": round(build_s, 1),
+                                 "db_mb": round(vindex.db_size_bytes(db) / 1e6, 1),
+                                 "latency_ms": round(lat, 2), "recall_at_10": round(float(np.mean(rec)), 4)})
     return _write({"n_vectors": len(vecs), "model": model, "rows": rows}, out)
 
 
@@ -232,36 +230,34 @@ def compare_chunking(questions: int = 120, distractor_docs: int = 40, size: int 
     records = load_pubmedqa(C.RAW / "ori_pqal.json")[:questions]
     extra = [r["text"] for r in json.loads((C.RAW / "pubmed_distractors_1200.json").read_text())][:distractor_docs]
     emb = Embedder(model)
-    out_path = Path(out) if out else C.RESULTS / "chunking.json"
+    out_path = user_path(out) if out else C.RESULTS / "chunking.json"
     rows = json.loads(out_path.read_text())["rows"] if out_path.exists() else []
     done = {r["strategy"] for r in rows}
     for strategy in ("fixed", "recursive", "sentence"):
         if strategy in done:
             continue
         corpus = build_corpus(records, strategy=strategy, size=size, overlap=1, extra_texts=extra)
-        db = Path(f"/tmp/vaultrag_chunk/{strategy}")
-        if db.exists():
-            shutil.rmtree(db)
-        col = vindex.create_collection(vindex.client(db), "vault")
-        vecs = emb.embed([c.text for c in corpus.chunks], batch_size=32)
-        for i in range(0, len(vecs), 512):
-            b = corpus.chunks[i : i + 512]
-            vindex.add_batch(col, [c.chunk_id for c in b], vecs[i : i + 512], [c.text for c in b],
-                             [{"doc_id": c.doc_id} for c in b])
-        qv = emb.embed([q["question"] for q in corpus.queries], batch_size=32)
-        res = vindex.query(col, qv, k=10)
-        rows_q = []
-        for q, hits in zip(corpus.queries, res):
-            seen, docs = set(), []
-            for h in hits:
-                dd = h["metadata"]["doc_id"]
-                if dd not in seen:
-                    seen.add(dd); docs.append(dd)
-            rows_q.append({"qid": q["qid"], "ranked_docs": docs, "gold_doc_ids": q["gold_doc_ids"]})
-        m = aggregate(rows_q, ks=(1, 5, 10))
-        m.update({"strategy": strategy, "target_words": size, **corpus.stats})
-        rows.append(m)
-        shutil.rmtree(db, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix=f"vaultrag_chunk_{strategy}_") as _tmp:
+            db = Path(_tmp) / "db"
+            col = vindex.create_collection(vindex.client(db), "vault")
+            vecs = emb.embed([c.text for c in corpus.chunks], batch_size=32)
+            for i in range(0, len(vecs), 512):
+                b = corpus.chunks[i : i + 512]
+                vindex.add_batch(col, [c.chunk_id for c in b], vecs[i : i + 512], [c.text for c in b],
+                                 [{"doc_id": c.doc_id} for c in b])
+            qv = emb.embed([q["question"] for q in corpus.queries], batch_size=32)
+            res = vindex.query(col, qv, k=10)
+            rows_q = []
+            for q, hits in zip(corpus.queries, res):
+                seen, docs = set(), []
+                for h in hits:
+                    dd = h["metadata"]["doc_id"]
+                    if dd not in seen:
+                        seen.add(dd); docs.append(dd)
+                rows_q.append({"qid": q["qid"], "ranked_docs": docs, "gold_doc_ids": q["gold_doc_ids"]})
+            m = aggregate(rows_q, ks=(1, 5, 10))
+            m.update({"strategy": strategy, "target_words": size, **corpus.stats})
+            rows.append(m)
         _write({"scope": {"questions": questions, "distractor_docs": distractor_docs,
                           "note": "subset, for strategy comparison only"}, "rows": rows}, out_path)
     return {"rows": rows}
@@ -273,13 +269,13 @@ def run_audit(queries: int = 8, out: str | Path | None = None, skip_control: boo
     audit = vaudit.EgressAudit().install()
     emb = Embedder("bge_small")
     chunks = load_chunks(C.corpus_path() / "chunks.jsonl")[:32]
-    tmp = Path("/tmp/vaultrag_audit_db")
-    col = vindex.create_collection(vindex.client(tmp), "audit")
-    vecs = emb.embed([c.text for c in chunks], batch_size=16)
-    vindex.add_batch(col, [c.chunk_id for c in chunks], vecs, [c.text for c in chunks],
-                     [{"doc_id": c.doc_id} for c in chunks])
-    for q in ["does mitochondria change during cell death", "what predicts mortality in sepsis"][:queries]:
-        vindex.query(col, emb.embed([q], batch_size=1), k=5)
+    with tempfile.TemporaryDirectory(prefix="vaultrag_audit_") as _tmp:
+        col = vindex.create_collection(vindex.client(Path(_tmp) / "db"), "audit")
+        vecs = emb.embed([c.text for c in chunks], batch_size=16)
+        vindex.add_batch(col, [c.chunk_id for c in chunks], vecs, [c.text for c in chunks],
+                         [{"doc_id": c.doc_id} for c in chunks])
+        for q in ["does mitochondria change during cell death", "what predicts mortality in sepsis"][:queries]:
+            vindex.query(col, emb.embed([q], batch_size=1), k=5)
     reports.append(audit.report("ingest_and_query"))
     return _write({"instrument": "sys.addaudithook", "reports": reports,
                    "clean_run_external_connections": reports[-1]["external_connections"]}, out)
@@ -289,7 +285,7 @@ def export_chroma(model: str = DEFAULT_MODEL, strategy: str = C.DEFAULT_STRATEGY
                   out: str | Path | None = None) -> Dict:
     import zipfile
     db = C.db_path(model, strategy)
-    out_dir = Path(out) if out else C.DIST
+    out_dir = user_path(out) if out else C.DIST
     out_dir.mkdir(parents=True, exist_ok=True)
     spec = MODELS.get(model, {"yankee_name": model, "fastembed": model, "dim": None})
     manifest = {

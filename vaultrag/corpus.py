@@ -41,7 +41,7 @@ class Corpus:
 
 
 def _h(text: str, n: int = 10) -> str:
-    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:n]
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:n]
 
 
 def load_pubmedqa(path: str | Path) -> List[Dict]:

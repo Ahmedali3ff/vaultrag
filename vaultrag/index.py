@@ -28,9 +28,10 @@ class BuildReport:
 
 
 def client(db_path: str | Path) -> "chromadb.ClientAPI":
-    Path(db_path).mkdir(parents=True, exist_ok=True)
+    db = Path(db_path).expanduser().resolve()
+    db.mkdir(parents=True, exist_ok=True)
     return chromadb.PersistentClient(
-        path=str(db_path),
+        path=str(db),
         settings=Settings(anonymized_telemetry=False, allow_reset=True),
     )
 
