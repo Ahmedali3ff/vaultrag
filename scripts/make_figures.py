@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Figures for the writeup and the video. Every number is read from results/."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[1]
+FIG = ROOT / ("figures/dark" if os.environ.get("VAULTRAG_DARK") == "1" else "figures")
+INK = "#12161c"
+MUTED = "#6b7280"
+ACCENT = "#0f766e"
+WARN = "#b45309"
+
+DARK = os.environ.get("VAULTRAG_DARK") == "1"
+if DARK:
+    INK, MUTED, ACCENT = "#e8eef5", "#8b98a5", "#2dd4bf"
+    plt.rcParams.update({
+        "figure.dpi": 160, "font.size": 11, "figure.facecolor": "#0b1016",
+        "axes.facecolor": "#0b1016", "axes.edgecolor": "#243040", "axes.labelcolor": "#8b98a5",
+        "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+        "axes.spines.top": False, "axes.spines.right": False,
+    })
+else:
+    plt.rcParams.update({
+    "figure.dpi": 160, "font.size": 11, "axes.edgecolor": "#d1d5db",
+    "axes.labelcolor": INK, "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+        "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": "white",
+    })
+
+
+def frontier() -> None:
+    """The headline figure: privacy bought vs retrieval kept.
+
+    rot_noise_0.005 and rot_noise_0.01 are omitted because they land inside the
+    rotated point to three decimals; they are in the results table instead.
+    """
+    f = json.loads((ROOT / "results/frontier.json").read_text())
+    a = json.loads((ROOT / "results/attacks.json").read_text())
+    leak = {c["config"]["name"]: c["linear_inversion"]["token_f1_mean"] for c in a["configs"]}
+    offsets = {
+        "plain": (10, 6), "plain_int8": (10, -16), "plain_binary": (10, 6),
+        "rotated": (12, 8), "rot_binary": (12, 6),
+        "rot_noise_0.02": (12, -10), "rot_noise_0.05": (12, 6),
+    }
+    skip = {"rot_noise_0.005", "rot_noise_0.01", "rot_int8"}
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    for row in f["rows"]:
+        name = row["config"]
+        if name in skip:
+            continue
+        x, y = leak.get(name, 0), row["recall@10"]
+        best = name in ("rotated", "rot_int8")
+        ax.scatter(x, y, s=150 if best else 95, color=ACCENT if best else MUTED, zorder=3,
+                   edgecolor="white", linewidth=1.4)
+        dx, dy = offsets.get(name, (10, 6))
+        ax.annotate(name, (x, y), textcoords="offset points", xytext=(dx, dy), fontsize=9,
+                    color=ACCENT if best else MUTED, fontweight="600" if best else "normal")
+    ax.axhspan(0.77, 0.79, color=ACCENT, alpha=0.05, zorder=0)
+    ax.annotate("no retrieval cost", (0.175, 0.781), fontsize=8.5, color=ACCENT)
+    ax.annotate("rot_int8 sits on rotated:\nquantization buys size, not privacy",
+                (0.10, 0.685), fontsize=8, color=MUTED)
+    ax.set_xlim(0.02, 0.30)
+    ax.set_ylim(0.60, 0.80)
+    ax.set_xlabel("text recovered by inversion attack (token F1, lower is better)")
+    ax.set_ylabel("retrieval quality (Recall@10, higher is better)")
+    ax.set_title("Privacy/utility frontier: 12,753 vectors, BGE Small, CPU", loc="left", fontsize=12)
+    ax.grid(alpha=0.15)
+    fig.tight_layout()
+    fig.savefig(FIG / "frontier.png")
+    plt.close(fig)
+
+
+def alignment() -> None:
+    a = json.loads((ROOT / "results/attacks.json").read_text())
+    plain = [c for c in a["configs"] if c["config"]["name"] == "plain"][0]["linear_inversion"]["token_f1_mean"]
+    ks = [r["aligned_pairs"] for r in a["alignment"]]
+    f1 = [r["linear_f1"] for r in a["alignment"]]
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.plot(ks, f1, marker="o", color=ACCENT, linewidth=2, label="rotated vault, attacker with k pairs")
+    ax.axhline(plain, ls="--", color=WARN, linewidth=1.4, label="plain vault (no protection)")
+    ax.set_xlabel("aligned plaintext/vector pairs held by the attacker")
+    ax.set_ylabel("tokens recovered (F1)")
+    ax.set_title("Where the rotation breaks", loc="left", fontsize=12)
+    ax.grid(alpha=0.15)
+    ax.legend(frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(FIG / "alignment.png")
+    plt.close(fig)
+
+
+def hnsw() -> None:
+    s = json.loads((ROOT / "results/hnsw_sweep.json").read_text())["rows"]
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    for m, color in ((8, MUTED), (16, ACCENT), (32, INK)):
+        pts = [r for r in s if r["M"] == m and r["ef_construction"] == 100]
+        ax.plot([r["ef_search"] for r in pts], [r["latency_ms"] for r in pts],
+                marker="o", color=color, label=f"M={m}")
+    ax.set_xlabel("ef_search")
+    ax.set_ylabel("query latency (ms)")
+    ax.set_title("HNSW search cost at 12,753 vectors (CPU)", loc="left", fontsize=12)
+    ax.grid(alpha=0.15)
+    ax.legend(frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(FIG / "hnsw.png")
+    plt.close(fig)
+
+
+def pipeline() -> None:
+    fig, ax = plt.subplots(figsize=(9.6, 3.4))
+    ax.axis("off")
+    boxes = [
+        (0.02, "Public corpus\nPubMedQA + PubMed", MUTED),
+        (0.21, "Chunk\nrecursive, 50 words", MUTED),
+        (0.40, "Embed\nBGE Small (ONNX, CPU)", ACCENT),
+        (0.59, "Rotate + quantize\nkey held by service", ACCENT),
+        (0.78, "ChromaDB\ncosine HNSW", ACCENT),
+    ]
+    for x, label, color in boxes:
+        ax.add_patch(plt.Rectangle((x, 0.42), 0.17, 0.34, facecolor="white", edgecolor=color, linewidth=1.6))
+        ax.text(x + 0.085, 0.59, label, ha="center", va="center", fontsize=9, color=INK)
+    for x in (0.19, 0.38, 0.57, 0.76):
+        ax.annotate("", xy=(x + 0.02, 0.59), xytext=(x, 0.59),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.2))
+    ax.add_patch(plt.Rectangle((0.62, 0.06), 0.36, 0.24, facecolor="#f0fdfa", edgecolor=ACCENT, linewidth=1.2))
+    ax.text(0.80, 0.18, "Yankee AI  (guest mode, offline)\nKnowledge Library  POST /search\nor raw Chroma archive import",
+            ha="center", va="center", fontsize=9, color=INK)
+    ax.annotate("", xy=(0.80, 0.31), xytext=(0.80, 0.41), arrowprops=dict(arrowstyle="-|>", color=ACCENT, lw=1.4))
+    ax.text(0.01, 0.92, "VaultRAG: everything below runs on one machine, with no network calls",
+            fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(FIG / "pipeline.png")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    FIG.mkdir(exist_ok=True)
+    frontier(); alignment(); hnsw(); pipeline()
+    print("figures written:", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))

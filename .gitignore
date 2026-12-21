@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*.json
+data/corpus/
+data/db/
+data/vectors/
+dist/
+video/audio/
+video/out/
+video/slides/
+video/*.mp4

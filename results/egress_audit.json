@@ -1,0 +1,37 @@
+{
+  "instrument": "sys.addaudithook",
+  "reports": [
+    {
+      "label": "positive_control",
+      "external_connections": 3,
+      "events": [
+        {
+          "event": "urllib.Request",
+          "detail": "https://example.com",
+          "t": 1797813435.297
+        },
+        {
+          "event": "socket.getaddrinfo",
+          "detail": "example.com",
+          "t": 1797813435.299
+        },
+        {
+          "event": "socket.connect",
+          "detail": "172.66.147.243:443",
+          "t": 1797813435.319
+        }
+      ],
+      "clean": false,
+      "instrument": "sys.addaudithook: socket.connect, socket.getaddrinfo, urllib.Request",
+      "note": "instrument validation: a non-zero count here is the expected result"
+    },
+    {
+      "label": "ingest_and_query",
+      "external_connections": 0,
+      "events": [],
+      "clean": true,
+      "instrument": "sys.addaudithook: socket.connect, socket.getaddrinfo, urllib.Request"
+    }
+  ],
+  "clean_run_external_connections": 0
+}

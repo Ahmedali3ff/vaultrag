@@ -1,0 +1,85 @@
+{
+  "duration": 40.6,
+  "events": [
+    {
+      "kind": "cmd",
+      "text": "python vaultrag/server.py --db data/db/bge_small_recursive --port 8765",
+      "t": 0.0
+    },
+    {
+      "kind": "out",
+      "text": "{\"status\": \"ok\", \"vectors\": 12753, \"model\": \"bge_small\", \"rotated\": false}",
+      "t": 36.24
+    },
+    {
+      "kind": "cmd",
+      "text": "curl -s http://127.0.0.1:8765/health",
+      "t": 36.24
+    },
+    {
+      "kind": "out",
+      "text": "{\n  \"status\": \"ok\",\n  \"vectors\": 12753,\n  \"model\": \"bge_small\",\n  \"rotated\": false\n}",
+      "t": 36.24
+    },
+    {
+      "kind": "cmd",
+      "text": "curl -s -X POST http://127.0.0.1:8765/search -d '{\"query\": \"Does mitochondrial remodelling happen during programmed cell death in plants?\", \"top_k\": 2}'",
+      "t": 36.24
+    },
+    {
+      "kind": "out",
+      "text": "  score 0.7878  Window stage leaves were stained with the mitochondrial dye MitoTracker Red CMXRos and examined. Mitochondrial dynamics were delineated into four categories (M1-M4) based on characteristics including distribution,...\n  score 0.7799  The following paper elucidates the role of mitochondrial dynamics during developmentally regulated PCD in vivo in A. madagascariensis.",
+      "t": 36.26
+    },
+    {
+      "kind": "cmd",
+      "text": "curl -s -X POST http://127.0.0.1:8765/search -d '{\"query\": \"What predicts mortality in patients with sepsis?\", \"top_k\": 2}'",
+      "t": 36.26
+    },
+    {
+      "kind": "out",
+      "text": "  score 0.7642  High-risk patients were more likely to have a severe complication (10% versus 50%, p=0.0003), multiple severe complications (3% versus 20%, p=0.0278), ICU admission (2% versus 40%, p<0.0001), overall mortality (2%...\n  score 0.7483  We questioned whether a heart rate characteristics (HRC) sepsis risk score displayed to clinicians would modify 18-22 month neurodevelopmental outcomes for extremely low birthweight infants who develop sepsis. Infants...",
+      "t": 36.27
+    },
+    {
+      "kind": "cmd",
+      "text": "curl -s -X POST http://127.0.0.1:8765/search -d '{\"query\": \"Do statins reduce delirium after cardiac surgery?\", \"top_k\": 2}'",
+      "t": 36.27
+    },
+    {
+      "kind": "out",
+      "text": "  score 0.7962  221 patients underwent CABG in our hospital from 2004 to 2007. 14 patients with preoperative AF and 4 patients with concomitant valve surgery were excluded from this study. Patients were divided into two groups to...\n  score 0.7757  Recent studies have demonstrated that statins have pleiotropic effects, including anti-inflammatory effects and atrial fibrillation (AF) preventive effects. The objective of this study was to assess the efficacy of...",
+      "t": 36.29
+    },
+    {
+      "kind": "cmd",
+      "text": "printf '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\\n  \"params\":{\"name\":\"vault_search\",\\n  \"arguments\":{\"query\":\"sepsis mortality predictors\",\"top_k\":1}}}' | python vaultrag/mcp_server.py",
+      "t": 36.3
+    },
+    {
+      "kind": "out",
+      "text": "  [1] score=0.753\n  We questioned whether a heart rate characteristics (HRC) sepsis risk score displayed to clinicians would modify 18-22\u00a0month neurodevelopmental outcomes for extremely low birthweight infants who develop sepsis. Infants allocated to HRC display with sepsis had a 12% absolute reductio",
+      "t": 38.71
+    },
+    {
+      "kind": "cmd",
+      "text": "unzip -q dist/vaultrag_chroma_bge_small.zip -d /tmp/demo_import",
+      "t": 38.71
+    },
+    {
+      "kind": "out",
+      "text": "  (no output, as expected)",
+      "t": 39.32
+    },
+    {
+      "kind": "cmd",
+      "text": "python -c \"import chromadb; c=chromadb.PersistentClient('/tmp/demo_import/vaultrag_chroma');\\n  print(c.list_collections()[0].name, c.get_collection('vault').count())\"",
+      "t": 39.32
+    },
+    {
+      "kind": "out",
+      "text": "  vault 12753",
+      "t": 40.6
+    }
+  ]
+}
