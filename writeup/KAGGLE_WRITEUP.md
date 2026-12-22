@@ -7,7 +7,7 @@ A privacy-first agentic retrieval system for Yankee AI, with a measured breaking
 **Project site:** https://ahmedali3ff.github.io/vaultrag/
 **Code repository:** https://github.com/Ahmedali3ff/vaultrag
 **Vector database and data:** https://github.com/Ahmedali3ff/vaultrag/releases/tag/v1.0.0
-**Video:** https://youtu.be/EKrXyKL8WGc
+**Video:** https://youtu.be/_8Y7sh3Oahc
 **Cover image:** attached in the Media Gallery
 
 ---
